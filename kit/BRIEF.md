@@ -36,7 +36,8 @@ Também: posicionamento "nova era da IA" e produto (telas reais).
 - Temas: Leitura com IA (o que mudou, por quê, próximo passo) · métricas oficiais (regra, fonte, verificada) · memória dos destaques ("há N dias", "Resolvido", "Nesta semana") · Pergunte · envios e alertas (WhatsApp, e-mail, Slack, Teams) · MCP com Claude, ChatGPT, Gemini e Copilot (com os logos) · acessos por pessoa · Home e Situação do negócio · segurança.
 - Ritmo: 1 dos 3 posts da semana (com o story do dia) e 1 Reel a cada 2 semanas. Formatos alternados: Reel demo, carrossel antes × depois, post único "1 tela, 1 valor", sequência de stories.
 - Telas sempre de kit/assets/plataforma-v2 (ou capturas novas pelo vitrine.spec.ts), em cartão reto com glow. O texto descreve só o que a tela mostra.
-- Ferramenta e lote 1: kit/tools/por_dentro.py (carrossel "Segunda, 8h", post "Métricas oficiais", telas paradas do Reel 1).
+- Estilo (Gabriel, 28/11/2026, depois de achar fraco o lote com prints reduzidos): só os estilos B e C de kit/tools/direcoes.py. C = foto real em tela cheia com gradiente e interface flutuante (notificação, números) por cima. B = editorial claro: número ou palavra gigante ("8h.", "4 dias."), bloco lima com a resposta da IA, card da plataforma grande. Interface redesenhada em HTML em tamanho que se lê no celular, nunca print reduzido. NUNCA card torto ou inclinado (não gostou do A1).
+- Ferramenta e lote 1: kit/tools/por_dentro_v2.py (carrossel "Segunda, 8h", post "Métricas oficiais", telas paradas do Reel 1). O por_dentro.py (v1, prints) foi recusado.
 
 ## Formatos
 - Instagram feed 1080x1350 (post único ou carrossel). Reels 1080x1920.
