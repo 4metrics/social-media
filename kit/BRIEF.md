@@ -42,7 +42,8 @@ Também: posicionamento "nova era da IA" e produto (telas reais).
 
 ## Vídeo de demonstração (28/11/2026, texto das 12 cenas aprovado pelo Gabriel)
 - Mostra a plataforma de verdade, funcionalidade por funcionalidade: Home, painéis, Leitura com IA, destaques, análise profunda, Pergunte, métricas oficiais, envios e alertas, IA via MCP, acessos por pessoa, por trás, CTA.
-- Gravação: kit/tools/demo.spec.ts + vitrineData.ts (copie para hub-4metrics/e2e/tests e e2e/tests/support, faça o build e rode `npx playwright test demo.spec.ts --project=desktop --workers=1`). Viewport 1920x1080 (o screencast grava em px de CSS; recorte de 1440 px = nítido). Montagem: kit/tools/demo_video.py (moldura, legenda e cenas da marca).
+- Estilo (Gabriel, 28/11/2026: a gravação de tela em moldura de navegador ficou "sem estilo de marketing e fora da MIV"): usar kit/tools/demo_motion.py + motion.py. Cada cena: título palavra por palavra com o marcador lima (estilo B) e o recorte real da plataforma em card reto, grande, com anel verde no ponto que importa; cenas de foto com notificações retas (estilo C); abertura com o logo e CTA lima. Recortes nítidos vêm de kit/tools/close.spec.ts (DPR 2–3).
+- Gravação de tela (versão antiga, recusada como peça final): kit/tools/demo.spec.ts + vitrineData.ts (copie para hub-4metrics/e2e/tests e e2e/tests/support, faça o build e rode `npx playwright test demo.spec.ts --project=desktop --workers=1`). Viewport 1920x1080 (o screencast grava em px de CSS; recorte de 1440 px = nítido). Montagem: kit/tools/demo_video.py (moldura, legenda e cenas da marca).
 
 ## Formatos
 - Instagram feed 1080x1350 (post único ou carrossel). Reels 1080x1920.

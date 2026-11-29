@@ -193,7 +193,7 @@ function sulView(out: Record<string, unknown>) {
   const k: Record<string, number> = { receita_liquida: sul.receita_liquida, pedidos: sul.pedidos, ticket_medio: sul.ticket_medio, margem_bruta: sul.margem_bruta, novos_clientes: sul.novos_clientes, cac: 298 };
   const widgets = (out.widgets as Record<string, unknown>[]).map((w) => {
     const cols = (w.columns as string[]) ?? [];
-    if ((w.chart as Record<string, unknown>)?.type === 'kpi') { const f = cols[0]; return { ...w, rows: [{ [f]: k[f] }], comparisons: (w.comparisons as Record<string, unknown>[]).map((c) => ({ ...c, rows: [{ [f]: Math.round(k[f] * 0.93 * 100) / 100 }] })) }; }
+    if ((w.chart as Record<string, unknown>)?.type === 'kpi') { const f = cols[0]; return { ...w, rows: [{ [f]: k[f] }], comparisons: (w.comparisons as Record<string, unknown>[]).map((c, ci) => ({ ...c, rows: [{ [f]: Math.round(k[f] * ({ receita_liquida: 0.92, pedidos: 0.95, ticket_medio: 0.97, margem_bruta: 0.97, novos_clientes: 0.82, cac: 1.08 }[f] ?? 0.95) * (ci ? 0.96 : 1) * 10000) / 10000 }] })) }; }
     if (cols.includes('regiao')) return { ...w, rows: (w.rows as Record<string, unknown>[]).filter((r) => r.regiao === 'Sul') };
     if (w.slug === 'receita_dia') return { ...w, rows: (w.rows as Record<string, number>[]).map((r) => ({ ...r, receita_liquida: Math.round(r.receita_liquida * 0.4), pedidos: Math.round(r.pedidos * 0.39) })) };
     if (w.slug === 'canal') return { ...w, rows: [{ canal: 'Representantes', receita_liquida: 1150000 }, { canal: 'Portal B2B', receita_liquida: 470000 }, { canal: 'Televendas', receita_liquida: 300000 }] };
