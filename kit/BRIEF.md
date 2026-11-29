@@ -22,13 +22,21 @@ Este arquivo é a fonte de verdade da rotina semanal de conteúdo. Leia tudo ant
 - Efeitos: malha de pontos, brilho verde suave, bordas com brilho verde, cantos 8px (botões), 16px+ (cards), pílulas.
 - Tema claro é o principal. 4 fundos para variar o feed: claro, névoa, escuro, lima (lima no máximo 1 a cada 5). Nunca duas capas seguidas com o mesmo fundo.
 - Rodapé: só o logo. NUNCA "@4metrics", nunca "tela real", "dados de demonstração", "ilustrativo", "simulação", "exemplo" ou parecidos, nem na arte nem na legenda.
-- ATENÇÃO (Gabriel, 24/11/2026): as telas em kit/assets/plataforma estão desatualizadas (a plataforma mudou bastante). Não use até chegarem telas novas; prefira ilustrações da marca.
+- ATENÇÃO (Gabriel, 24/11/2026): as telas em kit/assets/plataforma estão desatualizadas. Use as telas novas de kit/assets/plataforma-v2 (28/11/2026).
+- Telas novas (28/11/2026): capturadas da plataforma de hoje com uma empresa fictícia (Atlas Distribuidora), nunca com dado de cliente. Fonte: kit/tools/vitrine.spec.ts, que roda no e2e do hub (copie para hub-4metrics/e2e/tests, faça o build e rode `npx playwright test vitrine.spec.ts --project=desktop`). Para outros ângulos, troque a empresa e os números no arquivo (Gabriel: "pode ser demo, distribuidora, empresa de tecnologia… vá adaptando"). Recortes de celular (c-*.png) leem bem no feed e nos stories; telas inteiras (m-*.png, painel-*.png) para mockup.
 - Telas da plataforma (kit/assets/plataforma): sempre em mockups (navegador reto ou notebook, sem perspectiva diagonal), e o texto deve descrever exatamente o que a tela mostra. Ofereça variações de layout.
 - Evite artes pesadas: priorize respiro e poucos elementos.
 
 ## Editorias
 1. Custo da demora  2. Benefícios da solução  3. Cases (só com dados reais aprovados)  4. Dados de mercado e novidades (sempre com fonte pesquisada na web)
 Também: posicionamento "nova era da IA" e produto (telas reais).
+
+## Editoria "4metrics por dentro" (pedido do Gabriel em 28/11/2026)
+- Mostra a ferramenta: uma funcionalidade por peça e o valor que ela gera para a empresa, de forma persuasiva (por que ter a 4metrics). Selo "4metrics por dentro".
+- Temas: Leitura com IA (o que mudou, por quê, próximo passo) · métricas oficiais (regra, fonte, verificada) · memória dos destaques ("há N dias", "Resolvido", "Nesta semana") · Pergunte · envios e alertas (WhatsApp, e-mail, Slack, Teams) · MCP com Claude, ChatGPT, Gemini e Copilot (com os logos) · acessos por pessoa · Home e Situação do negócio · segurança.
+- Ritmo: 1 dos 3 posts da semana (com o story do dia) e 1 Reel a cada 2 semanas. Formatos alternados: Reel demo, carrossel antes × depois, post único "1 tela, 1 valor", sequência de stories.
+- Telas sempre de kit/assets/plataforma-v2 (ou capturas novas pelo vitrine.spec.ts), em cartão reto com glow. O texto descreve só o que a tela mostra.
+- Ferramenta e lote 1: kit/tools/por_dentro.py (carrossel "Segunda, 8h", post "Métricas oficiais", telas paradas do Reel 1).
 
 ## Formatos
 - Instagram feed 1080x1350 (post único ou carrossel). Reels 1080x1920.
