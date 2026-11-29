@@ -109,3 +109,7 @@ Varie os layouts ao longo das semanas. Não use o mesmo layout em dois carrossé
 - Integrações citadas: Google Analytics, Google Ads, Google Sheets, Meta Ads, HubSpot, RD Station, Salesforce, Bling, Omie, Mercado Livre, Kommo, Blip, +50. Entrega: WhatsApp, e-mail, Slack, Teams, MCP (ChatGPT, Claude, Gemini, Copilot).
 - Depoimentos no site (usar só com OK do Gabriel): Willian Dill (Filtrec), Mariele Borges (Faber-Castell Brasil), Marlon Silva (Audi Top Car).
 - Não usar números das páginas antigas (4,2x ROI, payback 1 mês, 80%, 23%).
+
+## Vídeo de benefícios (28/11/2026)
+- Script: `kit/tools/beneficios_video.py 9x16|4x5`. 12 telas, ~41 s, foco no que a empresa ganha (não na tela inteira).
+- 9:16 (Reels, Stories, LinkedIn no celular) e 4:5 (feed). Conteúdo centralizado entre as zonas seguras. Fecha com CTA "Agende um diagnóstico".
