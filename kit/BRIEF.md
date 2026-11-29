@@ -58,6 +58,7 @@ Também: posicionamento "nova era da IA" e produto (telas reais).
 - Horários: Instagram 18h (ou 10h), LinkedIn 9h.
 - Cadência (Gabriel, 29/11/2026): Instagram todo dia, alternando feed e stories (dia sem feed ganha sequência de stories às 12h). LinkedIn dia sim, dia não (seg, qua, sex, dom), 4x na semana. Stories com enquete, quiz ou caixa de perguntas vão com autoPublish false (o adesivo entra à mão no app).
 - Café com IA e eventos do Gabriel vão pelo Modo Agêntico, não pela 4metrics.
+- Capas (Gabriel, 29/11/2026: "as capas estão sempre no mesmo estilo"; "pode usar as variações de layout do modoagentico"): alternar os 4 formatos do Modo Agêntico na MIV da 4metrics. F1 foto em cima + texto embaixo; F2 foto inteira com tratamento navy e texto branco; F3 texto em cima + foto embaixo; F4 foto e texto lado a lado. Nos formatos claros, foto em preto e branco com contraste e grão leve (kit/assets/grain.svg). Nunca o mesmo formato em duas capas seguidas. Referência: repage() em kit/tools/dez_diario.py.
 - Dezembro/2026: kit/tools/dez_diario.py (helpers em pd_base.py), artes em posts/2026-12/diario. Rascunhos novos criados em 29/11 aguardam o OK do Gabriel.
 
 ## Kit técnico

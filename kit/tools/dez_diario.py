@@ -164,6 +164,46 @@ page("dez28-confia", "fe", photo("2182981", "center 30%") +
                      for t in ("A reunião discute a ação, não o número", "A decisão sai no mesmo dia", "A IA responde com o número oficial")], 10)) +
      ttl(f"Quando o time confia no número, {g('a reunião muda.')}", 42, "#fff", bottom=76) + logo(True))
 
+
+# ===== Capas variadas (Gabriel, 29/11: "as capas estão sempre no mesmo estilo")
+def repage(name, kind, html):
+    for i, x in enumerate(P):
+        if f'id="{name}"' in x: P[i] = f'<section class="p {kind}" id="{name}">{html}</section>'; return
+    raise SystemExit("capa não encontrada: " + name)
+def pimg(pid, pos, css): return f'<div style="position:absolute;{css};background:url(file://{PH}/{pid}.jpg) {pos}/cover"></div>'
+RING = "box-shadow:0 0 0 4px #92C549,0 24px 60px rgba(5,19,28,.22)"
+
+# Os 4 formatos de capa do Modo Agêntico, adaptados à MIV da 4metrics (Gabriel, 29/11):
+#   F1 foto em cima + texto embaixo · F2 foto inteira com tratamento navy · F3 texto em cima + foto embaixo · F4 foto e texto lado a lado
+#   Nos formatos claros, a foto vai em preto e branco, com mais contraste e grão leve; a cor entra pelo verde da marca.
+GRAIN = "background-image:url(file:///home/claude/social-media/kit/assets/grain.svg);mix-blend-mode:overlay;opacity:.35"
+def bw(pid, pos, css):
+    return (f'<div style="position:absolute;{css};overflow:hidden"><div style="position:absolute;inset:0;background:url(file://{PH}/{pid}.jpg) {pos}/cover;filter:grayscale(1) contrast(1.18) brightness(1.02)"></div>'
+            f'<div style="position:absolute;inset:0;{GRAIN}"></div></div>')
+# F3 · 06/12
+repage("dez06-5-sinais-1", "fe", light(glow=False) + ttl(f"5 sinais de que a sua empresa decide com {k('dado atrasado.')}", 44, top=44) +
+       bw("7433881", "center 25%", "left:24px;right:24px;top:270px;bottom:76px;border-radius:20px") + logo())
+# F4 · 16/12
+repage("dez16-metrica-oficial-1", "fe", light("#EAF5DD", glow=False) + bw("3183145", "center", "left:0;top:0;bottom:0;width:236px") +
+       f'<div style="position:absolute;left:262px;right:30px;top:0;bottom:70px;display:flex;flex-direction:column;justify-content:center;gap:20px">{fdiv(badge("Por trás"))}'
+       f'<h1 class="j" style="font-size:40px;line-height:46px">Como nasce uma {k("métrica oficial.")}</h1>'
+       f'<p style="font-size:17px;line-height:25px;color:#1F3A12;font-weight:500">Uma regra, definida com o seu time. O mesmo número em todo lugar.</p>'
+       f'{fdiv(chip("Receita líquida", "#92C549", "Verificada", ("#EAF5DD", "#406500")).replace("chip", "chip", 1))}</div>' +
+       '<img class="logo" src="file://' + LOG + '/4metrics-logotipo.svg" style="left:262px">')
+# F1 · 20/12
+repage("dez20-resultado", "fe", light(glow=False) + bw("8062306", "center 30%", "left:24px;right:24px;top:24px;height:300px;border-radius:20px") +
+       '<p class="j" style="position:absolute;left:36px;top:350px;font-size:110px;line-height:106px;font-weight:800">Dia 3<span style="color:#92C549">.</span></p>' +
+       ttl(f"O problema começou no dia 2. {k('A correção, no dia 3.')}", 34, top=470) + logo())
+# F3 · 27/12
+repage("dez27-planeje-2027-1", "fe", light("#EAF5DD", glow=False) +
+       '<p class="j" style="position:absolute;left:36px;top:30px;font-size:120px;line-height:120px;font-weight:800;letter-spacing:-0.05em">2027<span style="color:#406500">.</span></p>' +
+       ttl(f"Planeje o ano com {k('um número só.')}", 38, top=160) + bw("1181622", "center 35%", "left:24px;right:24px;top:300px;bottom:76px;border-radius:20px") + logo())
+# F4 espelhado · 28/12
+repage("dez28-confia", "fe", light(glow=False) + bw("2182981", "70% 30%", "right:0;top:0;bottom:0;width:236px") +
+       f'<div style="position:absolute;left:36px;width:240px;top:0;bottom:70px;display:flex;flex-direction:column;justify-content:center;gap:22px">' +
+       f'<h1 class="j" style="font-size:36px;line-height:42px">Quando o time confia no número, {k("a reunião muda.")}</h1>' +
+       col([f'<div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:22px;font-weight:500"><span style="color:#406500;display:flex;margin-top:2px">{ic("check", 18)}</span>{t}</div>' for t in ("Discute a ação, não o número", "Decide no mesmo dia", "A IA usa o número oficial")], 10) + '</div>' + logo())
+
 html = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{''.join(P)}</body></html>"
 open(f"{OUT}/all.html", "w").write(html)
 with sync_playwright() as p:
