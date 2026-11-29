@@ -55,7 +55,10 @@ Também: posicionamento "nova era da IA" e produto (telas reais).
 ## Publicação
 - Metricool blogId 8046652 (plano pago). Instagram @4metrics e LinkedIn (urn:li:organization:35576938). Timezone America/Sao_Paulo.
 - Imagens públicas: enviar para este repositório (4metrics/social-media), pasta posts/AAAA-MM/, e usar o link raw.githubusercontent.com. Conferir que o link baixa o mesmo arquivo antes de agendar. Use nomes de arquivo novos a cada versão (cache do GitHub).
-- Horários: Instagram 18h (ou 10h), LinkedIn 9h em dia útil.
+- Horários: Instagram 18h (ou 10h), LinkedIn 9h.
+- Cadência (Gabriel, 29/11/2026): Instagram todo dia, alternando feed e stories (dia sem feed ganha sequência de stories às 12h). LinkedIn dia sim, dia não (seg, qua, sex, dom), 4x na semana. Stories com enquete, quiz ou caixa de perguntas vão com autoPublish false (o adesivo entra à mão no app).
+- Café com IA e eventos do Gabriel vão pelo Modo Agêntico, não pela 4metrics.
+- Dezembro/2026: kit/tools/dez_diario.py (helpers em pd_base.py), artes em posts/2026-12/diario. Rascunhos novos criados em 29/11 aguardam o OK do Gabriel.
 
 ## Kit técnico
 - Ferramentas em kit/tools (Python + Playwright com /usr/bin/google-chrome, PIL, fontTools). Elas esperam estes caminhos: /home/claude/tools, /home/claude/fonts/fs, /home/claude/fonts/package/dist/fonts/geist-sans/Geist-SemiBold.ttf, /home/claude/assets/plataforma, /home/claude/out.
