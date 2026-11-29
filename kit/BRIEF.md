@@ -37,7 +37,8 @@ Também: posicionamento "nova era da IA" e produto (telas reais).
 - Ritmo: 1 dos 3 posts da semana (com o story do dia) e 1 Reel a cada 2 semanas. Formatos alternados: Reel demo, carrossel antes × depois, post único "1 tela, 1 valor", sequência de stories.
 - Telas sempre de kit/assets/plataforma-v2 (ou capturas novas pelo vitrine.spec.ts), em cartão reto com glow. O texto descreve só o que a tela mostra.
 - Estilo (Gabriel, 28/11/2026, depois de achar fraco o lote com prints reduzidos): só os estilos B e C de kit/tools/direcoes.py. C = foto real em tela cheia com gradiente e interface flutuante (notificação, números) por cima. B = editorial claro: número ou palavra gigante ("8h.", "4 dias."), bloco lima com a resposta da IA, card da plataforma grande. Interface redesenhada em HTML em tamanho que se lê no celular, nunca print reduzido. NUNCA card torto ou inclinado (não gostou do A1).
-- Ferramenta e lote 1: kit/tools/por_dentro_v2.py (carrossel "Segunda, 8h", post "Métricas oficiais", telas paradas do Reel 1). O por_dentro.py (v1, prints) foi recusado.
+- Valor antes da função (revisão de 28/11/2026): toda peça mostra o ganho para quem decide e a 4metrics inteira, não só a tela. Alterne três ângulos: Por dentro (o produto), Por trás (o time da 4metrics conecta, modela e governa: "você só acessa", sem montar time de dados, primeiro insight em até 14 dias, +50 fontes) e Resultado (o dinheiro em jogo, calculado dos números da peça, e a decisão tomada). Foco na resposta que chega à pessoa; o painel é a prova. Sem jargão interno ("v3", "não repete").
+- Ferramenta e lote 1: kit/tools/por_dentro_v2.py (V="v3": carrossel de 8 telas, post de métricas com foto, Reel de 7 telas) (carrossel "Segunda, 8h", post "Métricas oficiais", telas paradas do Reel 1). O por_dentro.py (v1, prints) foi recusado.
 
 ## Formatos
 - Instagram feed 1080x1350 (post único ou carrossel). Reels 1080x1920.
