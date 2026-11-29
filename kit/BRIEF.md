@@ -40,6 +40,10 @@ Também: posicionamento "nova era da IA" e produto (telas reais).
 - Valor antes da função (revisão de 28/11/2026): toda peça mostra o ganho para quem decide e a 4metrics inteira, não só a tela. Alterne três ângulos: Por dentro (o produto), Por trás (o time da 4metrics conecta, modela e governa: "você só acessa", sem montar time de dados, primeiro insight em até 14 dias, +50 fontes) e Resultado (o dinheiro em jogo, calculado dos números da peça, e a decisão tomada). Foco na resposta que chega à pessoa; o painel é a prova. Sem jargão interno ("v3", "não repete").
 - Ferramenta e lote 1: kit/tools/por_dentro_v2.py (V="v3": carrossel de 8 telas, post de métricas com foto, Reel de 7 telas) (carrossel "Segunda, 8h", post "Métricas oficiais", telas paradas do Reel 1). O por_dentro.py (v1, prints) foi recusado.
 
+## Vídeo de demonstração (28/11/2026, texto das 12 cenas aprovado pelo Gabriel)
+- Mostra a plataforma de verdade, funcionalidade por funcionalidade: Home, painéis, Leitura com IA, destaques, análise profunda, Pergunte, métricas oficiais, envios e alertas, IA via MCP, acessos por pessoa, por trás, CTA.
+- Gravação: kit/tools/demo.spec.ts + vitrineData.ts (copie para hub-4metrics/e2e/tests e e2e/tests/support, faça o build e rode `npx playwright test demo.spec.ts --project=desktop --workers=1`). Viewport 1920x1080 (o screencast grava em px de CSS; recorte de 1440 px = nítido). Montagem: kit/tools/demo_video.py (moldura, legenda e cenas da marca).
+
 ## Formatos
 - Instagram feed 1080x1350 (post único ou carrossel). Reels 1080x1920.
 - LinkedIn: mesmo conteúdo do feed, legenda adaptada (mais profissional, 3 hashtags, CTA "comente 'diagnóstico' ou fale por mensagem"). Carrossel vai como documento PDF (publishImagesAsPDF + documentTitle). Stories não vão para o LinkedIn.
