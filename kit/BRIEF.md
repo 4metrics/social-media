@@ -13,19 +13,25 @@ Este arquivo é a fonte de verdade da rotina semanal de conteúdo. Leia tudo ant
 ## Design System (fonte principal, pedido do Gabriel em 22/11/2026)
 - Siga o Design System "4metrics" (artifact https://claude.ai/artifact/YVoinCoPgKsu24GwhzVZtL: project/README.md, tokens.json, components/bundle.css) à risca: tokens, formatos, arredondamentos e componentes. Ele prevalece sobre qualquer regra abaixo.
 - Ferramenta: kit/tools/ds4m.py (temas light/dark/nevoa/lima/photo com os tokens exatos, componentes .card/.btn/.badge/.mark/.delta, frames .fe 540x675 e .st 540x960 renderizados a 2x). Referência de uso: kit/tools/pauta_ds.py.
-- Raio: 6 (marcador), 8 (botões), 16 (cards), 999 (pílulas). Tipo: display 56/60 (um por peça), h1 36/44, h2 24/32, body 16/24. Uma palavra-chave por título (marcador lima no claro, texto verde no escuro). Glow 1–2 por tela, nunca atrás de texto. Sem label em caixa alta espaçada. Ícones Lucide com traço 1.5. Logo do canto: só o logotipo (no fundo lima, a versão sobre lima).
+- Raio: 6 (marcador), 8 (botões), 16 (cards), 999 (pílulas). Tipo: display 56/60 (um por peça), h1 36/44, h2 24/32, body 16/24. Uma palavra-chave por título (marcador lima no claro, texto verde no escuro). Glow 1–2 por tela, nunca atrás de texto. Sem label em caixa alta espaçada. Ícones Lucide com traço 1.5. Logo do canto: só o logotipo. Uma marca por peça (sem símbolo extra quando o nome está no canto). Escala do DS: display 56/60 no máximo, sem números gigantes. Queda (▼ −) sempre na cor delta-down, mesmo quando cair é bom. Primeiro a oportunidade de receita, depois o dado que a prova.
 
 ## MIV (obrigatório)
 - Cores: azul-noite #05131C (nunca preto), cards #14232C, bordas #2B3640, verde 4metrics #92C549, verde texto em fundo claro #406500, névoa #EAF5DD.
 - Fontes: Plus Jakarta Sans (títulos 600/700) e Inter (texto). Arquivos em kit/fonts.
 - Símbolo "quatro pontos": 3 pontos (navy ou branco) + 1 ponto verde maior no canto superior direito. Pingo do i do logotipo em verde. Sobre fundo lima, o ponto de destaque fica branco.
 - Efeitos: malha de pontos, brilho verde suave, bordas com brilho verde, cantos 8px (botões), 16px+ (cards), pílulas.
-- Tema claro é o principal. 4 fundos para variar o feed: claro, névoa, escuro, lima (lima no máximo 1 a cada 5). Nunca duas capas seguidas com o mesmo fundo.
+- FUNDOS (Gabriel, 12/12/2026): só claro (branco, o principal) ou escuro (azul-noite), como no Design System. Névoa e lima não são mais fundo de peça: o verde é só destaque (marcador, pílula, botão, card em destaque, brilho). Nunca duas capas seguidas com o mesmo fundo.
 - Rodapé: só o logo. NUNCA "@4metrics", nunca "tela real", "dados de demonstração", "ilustrativo", "simulação", "exemplo" ou parecidos, nem na arte nem na legenda.
 - ATENÇÃO (Gabriel, 24/11/2026): as telas em kit/assets/plataforma estão desatualizadas. Use as telas novas de kit/assets/plataforma-v2 (28/11/2026).
 - Telas novas (28/11/2026): capturadas da plataforma de hoje com uma empresa fictícia (Atlas Distribuidora), nunca com dado de cliente. Fonte: kit/tools/vitrine.spec.ts, que roda no e2e do hub (copie para hub-4metrics/e2e/tests, faça o build e rode `npx playwright test vitrine.spec.ts --project=desktop`). Para outros ângulos, troque a empresa e os números no arquivo (Gabriel: "pode ser demo, distribuidora, empresa de tecnologia… vá adaptando"). Recortes de celular (c-*.png) leem bem no feed e nos stories; telas inteiras (m-*.png, painel-*.png) para mockup.
 - Telas da plataforma (kit/assets/plataforma): sempre em mockups (navegador reto ou notebook, sem perspectiva diagonal), e o texto deve descrever exatamente o que a tela mostra. Ofereça variações de layout.
 - Evite artes pesadas: priorize respiro e poucos elementos.
+
+## Layouts aprovados (Gabriel, 12/12/2026)
+- Sem 3D (nem símbolo nem objetos). Recusados: foto P&B lado a lado com barra verde, e foto em círculo com número gigante.
+- Aprovados: pergunta da semana com "Resposta na legenda", autodiagnóstico em escada plana, mockup de navegador/notebook/celular com tela real, recorte grande de tela, foto em tela cheia com interface por cima, diagrama de fontes, hub, alertas empilhados, comparativo, linha do tempo F.I.A., post-texto, gráfico, calendário, funil, grade de KPIs, checklist, lista 01-02-03, manifesto, dado de mercado com fonte, telas redesenhadas de uso (Pergunte, alerta no WhatsApp, envios, acessos por pessoa, Claude via MCP) com "quem usa · quando".
+- Referência de código: kit/tools/posts_dez2.py (posts de 18 a 31/12 e stories). O ds4m.py já aplica o DS: brilho no canto de baixo, delta-down e escala tipográfica.
+- Referências de mercado: Strattum (série de perguntas, editorial) e DataQore (diagrama de produto, autodiagnóstico). Adaptar, nunca copiar texto.
 
 ## Editorias
 1. Custo da demora  2. Benefícios da solução  3. Cases (só com dados reais aprovados)  4. Dados de mercado e novidades (sempre com fonte pesquisada na web)

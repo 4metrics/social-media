@@ -15,10 +15,10 @@ for fam, pkg, pre in [("Inter", "fontsource-inter-5.3.0", "inter"), ("Plus Jakar
 THEMES = {
  "light": dict(surface="#FFFFFF", subtle="#F4F7F5", raised="#FFFFFF", border="#E1E7E4", bstrong="#7F8D88", ink="#05131C", muted="#4F5B63",
                brand="#92C549", onbrand="#05131C", strong="#406500", bsub="#EAF5DD", crit="#C8372D", critsub="#FBE9E7", warn="#A85F05", warnsub="#FCF0DC",
-               pos="#3E7D12", possub="#EAF5DD", glow="rgba(146,197,73,0.20)", sglow="0 0 0 1px rgba(146,197,73,0.15), 0 0 24px rgba(146,197,73,0.22)", dots="rgba(5,19,28,0.08)", mark="mark"),
+               pos="#3E7D12", possub="#EAF5DD", ddown="#B42318", glow="rgba(146,197,73,0.20)", sglow="0 0 0 1px rgba(146,197,73,0.15), 0 0 24px rgba(146,197,73,0.22)", dots="rgba(5,19,28,0.08)", mark="mark"),
  "dark": dict(surface="#05131C", subtle="#14232C", raised="#14232C", border="#2B3640", bstrong="#66757F", ink="#FFFFFF", muted="#9AA7B0",
               brand="#92C549", onbrand="#05131C", strong="#92C549", bsub="#16301F", crit="#F06A5B", critsub="#3A1E1E", warn="#E8A33D", warnsub="#3A2C14",
-              pos="#92C549", possub="#1E3318", glow="rgba(146,197,73,0.24)", sglow="0 0 0 1px rgba(146,197,73,0.12), 0 0 28px rgba(146,197,73,0.16)", dots="rgba(255,255,255,0.08)", mark="strong"),
+              pos="#92C549", possub="#1E3318", ddown="#F97066", glow="rgba(146,197,73,0.24)", sglow="0 0 0 1px rgba(146,197,73,0.12), 0 0 28px rgba(146,197,73,0.16)", dots="rgba(255,255,255,0.08)", mark="strong"),
 }
 THEMES["nevoa"] = {**THEMES["light"], "surface": "#EAF5DD", "subtle": "#FFFFFF", "bsub": "#FFFFFF"}
 THEMES["lima"] = {**THEMES["light"], "surface": "#92C549", "subtle": "rgba(255,255,255,0.45)", "raised": "#FFFFFF", "border": "rgba(5,19,28,0.16)", "muted": "#1F3A12", "strong": "#05131C", "bsub": "#FFFFFF", "dots": "rgba(5,19,28,0.10)", "mark": "none"}
@@ -34,7 +34,7 @@ CSS = ff + """
 .fe{width:540px;height:675px;padding:32px 32px 76px;gap:16px}
 .st{width:540px;height:960px;padding:120px 32px 140px;gap:24px}
 .st{justify-content:center} .st .mid{flex:none} .st>.badge{position:absolute;top:120px;left:32px}
-.glow{position:absolute;width:420px;height:420px;right:-120px;top:-160px;border-radius:999px;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
+.glow{position:absolute;width:420px;height:420px;right:-200px;bottom:-220px;border-radius:999px;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
 .display{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:56px;line-height:60px;font-weight:700;letter-spacing:-0.02em}
 .h1{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;line-height:44px;font-weight:700;letter-spacing:-0.01em}
 .h2{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;line-height:32px;font-weight:600}
@@ -57,7 +57,7 @@ CSS = ff + """
 .card.feat{border-color:rgba(146,197,73,0.6);box-shadow:var(--sglow)}
 .dot{width:8px;height:8px;border-radius:999px;display:inline-block;background:currentColor;flex:none}
 .delta{display:inline-flex;align-items:baseline;gap:4px;font-size:13px;line-height:20px;font-weight:600;white-space:nowrap}
-.delta.up{color:var(--strong)} .delta.down{color:var(--crit)} .delta .base{font-weight:400;color:var(--muted)}
+.delta.up{color:var(--strong)} .delta.down{color:var(--ddown)} .delta .base{font-weight:400;color:var(--muted)}
 .tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;background:var(--raised)}
 .tbl th{text-align:left;font-size:13px;font-weight:500;color:var(--muted);background:var(--subtle);padding:8px 12px;border-bottom:1px solid var(--border)}
 .tbl td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
@@ -138,9 +138,21 @@ def progress(cur, labels=("Fundação","Inteligência","Agentes de IA")):
     return '<div style="display:flex;gap:8px">' + "".join(
         f'<div style="flex:1;display:flex;flex-direction:column;gap:6px"><i style="display:block;height:4px;border-radius:999px;background:{"var(--brand)" if k<=cur else "var(--border)"}"></i><span class="label" style="{"color:var(--ink)" if k==cur else ""}">{t}</span></div>' for k, t in enumerate(labels)) + '</div>'
 
+import re as _re
+def ds_scale(h):
+    """Design System: sem tamanhos fora da escala. Remove font-size/line-height inline de 28px ou mais."""
+    def fix(m):
+        st = m.group(1)
+        big = _re.search(r"font-size:\s*(\d+)px", st)
+        if big and int(big.group(1)) >= 28:
+            st = _re.sub(r"font-size:\s*\d+px;?", "", st); st = _re.sub(r"line-height:\s*\d+px;?", "", st)
+            st = _re.sub(r"letter-spacing:[^;\"]+;?", "", st)
+        return f'style="{st}"'
+    return _re.sub(r'style="([^"]*)"', fix, h)
+
 def render(outdir, html_name="all.html"):
     os.makedirs(outdir, exist_ok=True)
-    html = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>" + "".join(h for _, _, h in FR) + "</body></html>"
+    html = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>" + "".join(ds_scale(h) for _, _, h in FR) + "</body></html>"
     open(f"{outdir}/{html_name}", "w").write(html)
     from playwright.sync_api import sync_playwright
     problems = []
