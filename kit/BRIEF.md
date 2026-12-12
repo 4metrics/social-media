@@ -33,6 +33,14 @@ Este arquivo é a fonte de verdade da rotina semanal de conteúdo. Leia tudo ant
 - Referência de código: kit/tools/posts_dez2.py (posts de 18 a 31/12 e stories). O ds4m.py já aplica o DS: brilho no canto de baixo, delta-down e escala tipográfica.
 - Referências de mercado: Strattum (série de perguntas, editorial) e DataQore (diagrama de produto, autodiagnóstico). Adaptar, nunca copiar texto.
 
+## Séries fixas do feed (Gabriel, 12/12/2026)
+- Ferramenta: kit/tools/series.py (pergunta, por_dentro, como_funciona, dados_mercado). Cada série tem moldura própria e o nome da série na pílula do topo. Exemplos: `python3 kit/tools/series.py /home/claude/out/series`.
+- Pergunta da semana (claro; escuro para variar): pílula numerada "Pergunta da semana · NN", filete, pergunta em display com o marcador na palavra-chave, uma linha de apoio, rodapé com filete, "Resposta na legenda" e o logotipo. A legenda começa pela pergunta e traz a resposta.
+- 4metrics por dentro (claro ou escuro): pílula da série, "quem usa · quando" no topo à direita, título h1, tela da plataforma grande e reta (recorte real de plataforma-v2 ou tela redesenhada em HTML), uma legenda curta.
+- Como funciona (escuro): pílula da série, título h1, diagrama ou passos F.I.A., uma linha de leitura embaixo.
+- Dados de mercado (claro): pílula da série, o número em display, a frase em h1 com a palavra-chave, filete verde curto e a fonte sempre na arte e na legenda.
+- Inspiração: Strattum (moldura fixa, respiro, uma palavra destacada, alternância claro/escuro, tela com problema e correção) e DataQore (diagrama de produto, título com subtítulo, série nomeada no topo, pessoa real na câmera). Não usar o itálico azul, o rótulo em caixa alta, o 3D verde-água nem o roxo deles.
+
 ## Editorias
 1. Custo da demora  2. Benefícios da solução  3. Cases (só com dados reais aprovados)  4. Dados de mercado e novidades (sempre com fonte pesquisada na web)
 Também: posicionamento "nova era da IA" e produto (telas reais).
