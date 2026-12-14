@@ -22,7 +22,7 @@ frame("r6","st","light",f'''<div class="mid" style="gap:22px">{AN(title("Em 14 d
 {AN(btn("Agende uma conversa"))}</div>''')
 
 ANIM=""".a{opacity:0;animation:rin .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}@keyframes rin{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}"""
-SCN=[("r1",3.6),("r2",4.0),("r3",4.0),("r4",3.6),("r5",4.8),("r6",4.5)]
+SCN=[("r1",3.5),("r2",3.5),("r3",3.9),("r4",3.2),("r5",4.5),("r6",7.4)]
 FPS=30; R='/home/claude/ads/reel3'; os.makedirs(R,exist_ok=True)
 from playwright.sync_api import sync_playwright
 def sh(c): subprocess.run(c,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
@@ -47,5 +47,7 @@ with sync_playwright() as p:
 open(f'{R}/list.txt','w').write("".join(f"file '{x}'\n" for x in parts))
 sh(["ffmpeg","-y","-f","concat","-safe","0","-i",f'{R}/list.txt',"-c","copy",f'{R}/v.mp4'])
 T=sum(d for _,d in SCN)
-sh(["ffmpeg","-y","-i",f'{R}/v.mp4',"-i","/home/claude/reels/A-era-da-ia.music.wav","-filter_complex",f"[1:a]aresample=48000,atrim=0:{T:.3f},afade=t=out:st={T-1.2:.3f}:d=1.2,loudnorm=I=-16:TP=-1.5[a]","-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",f'{R}/2027-01-07-reel-3-perguntas.mp4'])
+sh(["ffmpeg","-y","-i",f'{R}/v.mp4',"-i","/home/claude/ads/narr3.mp3","-stream_loop","-1","-i","/home/claude/reels/A-era-da-ia.music.wav","-filter_complex",
+    f"[1:a]aresample=48000,loudnorm=I=-15:TP=-1.5,apad,atrim=0:{T:.3f}[v];[2:a]aresample=48000,volume=0.12,atrim=0:{T:.3f},afade=t=out:st={T-1.5:.3f}:d=1.5[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.9[a]",
+    "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",f'{R}/2027-01-07-reel-3-perguntas-narrado.mp4'])
 print("ok",T)
