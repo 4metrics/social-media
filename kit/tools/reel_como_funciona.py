@@ -129,17 +129,18 @@ S.append(("light", f'''<div class="top" style="top:300px;gap:18px">{AN('<span cl
 {AN('<h1 class="display">Menos dashboard.</h1>', 0.5)}{AN(title("Mais respostas.", "Mais respostas.", "display", "light"), 1.3)}</div>{end(2.2)}''', None))
 
 # 2 · Fontes, conectadas -> convergem para o centro
-logos = [f"{L}/hubspot-color.svg", f"{L}/meta-color.svg", f"{L}/googleads-color.svg", f"{L}/shopify-color.svg", KOMMO, f"{L}/sap-color.svg", f"{L}/totvs-color.svg", None]
+# owner 2026-12-15: sem SAP e TOTVS; entram RD Station, Omie e Sankhya (sem arquivo de logo do Sankhya: vai o nome)
+logos = [f"{L}/hubspot-color.svg", "/home/claude/social-media/kit/assets/logos-extra/rd-station.svg", f"{L}/meta-color.svg", f"{L}/googleads-color.svg", f"{L}/shopify-color.svg", KOMMO, "/home/claude/social-media/kit/assets/logos-extra/omie.svg", "TXT:Sankhya", None]
 lg = ""
 for i, f in enumerate(logos):
     ang = -math.pi / 2 + 2 * math.pi * i / len(logos)
-    x, y = CX + 190 * math.cos(ang), CY + 150 * math.sin(ang)
-    inner = f'<img src="file://{f}">' if f else "+50"
+    x, y = CX + 200 * math.cos(ang), CY + 160 * math.sin(ang)
+    inner = ('<span style="font-size:10px;font-weight:700;color:#05131C">Sankhya</span>' if f == "TXT:Sankhya" else f'<img src="file://{f}">') if f else "+50"
     lg += (f'<div class="pos" style="left:{x:.0f}px;top:{y:.0f}px;transform:translate(-50%,-50%)">'
-           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{1.6 + i * 0.6:.2f}s,6.8s">{inner}</div></div>')
+           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{2.7 + i * 1.12:.2f}s,13.6s">{inner}</div></div>')
 S.append(("light", f'''{top("Seus sistemas, conectados.", "conectados.")}
-<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:7.2s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
-{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 5.8)}{end(7.6)}''', None))
+<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:14.0s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
+{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 11.9)}{end(14.4)}''', None))
 
 # 3 · Centro
 S.append(("light", f'''{top("A 4metrics transforma tudo em métricas oficiais.", "métricas oficiais.")}
@@ -175,13 +176,13 @@ S.append(("light", f'''{top("Tudo no mesmo número oficial.", "número oficial."
 S.append(("lima", f'''<div class="top" style="top:330px;gap:22px;align-items:flex-start">{AN(title("Agende uma conversa.", "", "display", "lima"), 0.5)}{AN('<p class="h2" style="color:#1F3A12">Link na bio.</p>', 1.0)}</div>{end(1.8)}''', None))
 
 import reelkit, re, subprocess
-NARR = "/home/claude/out/reels-como-funciona/narr.mp3"
-SEG = [(0.03, 4.40), (0.03, 7.45), (18.72, 22.67), (24.13, 27.21), (0.03, 2.22), (32.65, 34.18), (3.93, 8.05), (42.46, 48.33), (49.83, 52.60)]
+NARR = "/home/claude/out/reels-como-funciona/narr2.mp3"  # narração inteira regravada mais devagar (speed 0.88)
+SEG = [(0.03, 5.68), (7.23, 20.92), (22.79, 26.73), (28.45, 32.57), (34.33, 37.99), (39.68, 41.55), (43.16, 51.03), (53.00, 59.34), (61.13, 63.79)]
 LEAD = 0.3
 # tela 2 regravada (owner 2026-12-15): "SAP" se fala "sapi" e "TOTVS" se fala "tótus"
 # telas 5 e 7 regravadas: "IA" se fala "iá"
 IA = "/home/claude/out/reels-como-funciona/narr-ia.mp3"
-SRC = {1: "/home/claude/out/reels-como-funciona/narr-s2.mp3", 4: IA, 6: IA}
+SRC = {}
 
 def anim_of(h):
     v = [float(x) for x in re.findall(r'data-d="([\d.]+)"', h)] + [float(x) for x in re.findall(r'data-end="([\d.]+)"', h)]
