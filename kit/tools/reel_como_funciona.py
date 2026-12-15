@@ -1,0 +1,164 @@
+# Reel "Como funciona a 4metrics" (owner 2026-12-15): o diagrama do post "Menos dashboard. Mais respostas." se monta tela a tela.
+# Texto das telas aprovado pelo Gabriel em 15/12/2026 (tela 8 organizada por Claude, a pedido dele).
+import math, json, sys
+sys.path.insert(0, "/home/claude/social-media/kit/tools")
+from reelkit import *
+import ds4m as D
+
+LU = json.load(open("/home/claude/social-media/kit/tools/lucide_extra.json"))
+CROPS = "/home/claude/social-media/kit/assets/plataforma-v3/crops"
+KOMMO = "/home/claude/social-media/kit/assets/logos-extra/kommo.svg"
+def lu(n, c, s=22): return f'<svg viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{LU[n]}</svg>'
+
+D.CSS += """
+.pp{opacity:0;animation:pin .55s cubic-bezier(.2,.8,.2,1.2) forwards}
+@keyframes pin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.fa{opacity:0;animation:fin .6s ease forwards}@keyframes fin{to{opacity:1}}
+.cv{opacity:0;animation:pin .45s cubic-bezier(.2,.8,.2,1.2) forwards,conv .7s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes conv{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+.dia{position:absolute;left:0;right:0;top:318px;height:452px;transform:scale(.88);transform-origin:50% 0}
+.dia .pos{position:absolute}
+.dia .ch{background:#fff;border:1px solid #D5E6C0;border-radius:6px;padding:3px 8px;font-family:Inter,sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C;white-space:nowrap}
+.dia .nd{display:flex;flex-direction:column;align-items:center;gap:5px;width:150px}
+.dia .nd .b{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(5,19,28,.12)}
+.dia .nd .b.w{background:#fff;border:1px solid #E1E7E4}
+.dia .nd .b.n{background:#92C549;box-shadow:0 0 0 6px rgba(146,197,73,.22),0 12px 28px rgba(64,101,0,.25)}
+.dia .nd p{margin:0;font-family:Inter,sans-serif;font-size:12px;line-height:15px;font-weight:600;color:#05131C;text-align:center;background:#fff;border-radius:4px;padding:1px 5px}
+.dia .nd .sub{white-space:nowrap;font-family:Inter,sans-serif;font-size:11px;line-height:14px;font-weight:500;color:#4F5B63;background:#fff;border-radius:4px;padding:0 5px}
+.dia .core{width:118px;height:118px;border-radius:999px;background:#fff;color:#05131C;border:1px solid #D5E6C0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font-family:Inter,sans-serif;font-size:12px;font-weight:600;line-height:15px;box-shadow:0 0 0 10px rgba(146,197,73,.18),0 20px 50px rgba(5,19,28,.18)}
+.dia .q{display:flex;gap:6px;align-items:flex-start;background:#fff;border:1px solid #92C549;border-radius:12px 12px 12px 2px;padding:6px 10px;font-family:Inter,sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C;box-shadow:0 8px 20px rgba(5,19,28,.10);white-space:nowrap}
+.dia .lgr{width:58px;height:58px;border-radius:999px;background:#fff;border:1px solid #E1E7E4;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(5,19,28,.10);font-family:Inter,sans-serif;font-size:12px;font-weight:700;color:#406500}
+.dia .lgr img{width:30px;height:30px}
+.below{position:absolute;left:32px;right:32px;top:728px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.shot{border-radius:14px;overflow:hidden;border:1px solid #E1E7E4;box-shadow:0 20px 50px rgba(5,19,28,.16);background:#fff}.shot img{display:block;width:100%}
+.top{position:absolute;left:32px;right:32px;top:120px;display:flex;flex-direction:column;gap:14px}
+.chipx{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #D5E6C0;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600;color:#05131C}
+"""
+
+W_, H_, CX, CY = 540, 452, 270, 206
+A1, B1, A2, B2 = 148, 96, 206, 164
+LN = "#92C549"
+CTX = ["Contexto do negócio", "Regras do negócio", "Metas", "Permissões", "Fontes conectadas", "Aprendizados"]
+FEATS = [("sparkles", "Pergunte"), ("trending-up", "Gargalos e<br>oportunidades"), ("list-checks", "Próximos passos"),
+         ("bot", "Na sua IA, via MCP"), ("bell-ring", "Envios e alertas"), ("layout-dashboard", "Painéis oficiais")]
+P = lambda a, b, k, off: (CX + a * math.cos(2 * math.pi * k / 6 + off), CY + b * math.sin(2 * math.pi * k / 6 + off))
+PC = [P(A1, B1, k, -math.pi / 2 + math.pi / 6) for k in range(6)]
+PN = [P(A2, B2, k, -math.pi / 2) for k in range(6)]
+
+
+def dia(show, new=None, ghost=False):
+    """show: set of parts; new: {part: delay} parts that animate in. Parts: ring, core, f0..f5, p01, p12, p23, q, sub."""
+    new = new or {}
+    allp = set(show) | set(new)
+    def wrap_svg(part, inner):
+        if part in new: return f'<g class="fa" style="animation-delay:{new[part]}s">{inner}</g>'
+        return inner if part in allp else ""
+    def wrap(part, left, top, tf, inner):
+        if part not in allp: return ""
+        c = f'<div class="pp" style="animation-delay:{new[part]}s">{inner}</div>' if part in new else inner
+        return f'<div class="pos" style="left:{left:.0f}px;top:{top:.0f}px;transform:{tf}">{c}</div>'
+    svg = f'<svg width="{W_}" height="{H_}" style="position:absolute;left:0;top:0">'
+    ring = (f'<ellipse cx="{CX}" cy="{CY}" rx="{A1}" ry="{B1}" fill="rgba(146,197,73,.07)" stroke="{LN}" stroke-opacity=".45"/>'
+            f'<ellipse cx="{CX}" cy="{CY}" rx="{A2}" ry="{B2}" fill="none" stroke="{LN}" stroke-opacity=".35" stroke-dasharray="3 6"/>'
+            + "".join(f'<line x1="{CX}" y1="{CY}" x2="{a:.1f}" y2="{b:.1f}" stroke="{LN}" stroke-opacity=".55" stroke-width="1.2"/><circle cx="{a:.1f}" cy="{b:.1f}" r="3" fill="{LN}"/>' for a, b in PC))
+    svg += wrap_svg("ring", ring)
+    for k, (x, y) in enumerate(PN):
+        sp = "".join(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{PC[j][0]:.1f}" y2="{PC[j][1]:.1f}" stroke="{LN}" stroke-opacity=".55" stroke-width="1.2"/>' for j in (k, (k - 1) % 6))
+        svg += wrap_svg(f"f{k}", sp)
+    for k in (0, 1, 2):
+        (x0, y0), (x1, y1) = PN[k], PN[k + 1]
+        svg += wrap_svg(f"p{k}{k+1}", f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{LN}" stroke-opacity=".9" stroke-width="1.6"/>')
+    svg += "</svg>"
+    h = svg
+    h += wrap("core", CX, CY, "translate(-50%,-50%)", f'<div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div>')
+    if "ring" in allp:
+        for i, (t, (x, y)) in enumerate(zip(CTX, PC)):
+            d = new.get("ring")
+            inner = f'<span class="ch">{t}</span>'
+            c = f'<div class="pp" style="animation-delay:{d + 0.25 + i * 0.18:.2f}s">{inner}</div>' if d is not None else inner
+            h += f'<div class="pos" style="left:{x:.0f}px;top:{y:.0f}px;transform:translate(-50%,-50%)">{c}</div>'
+    for k, ((ic, name), (x, y)) in enumerate(zip(FEATS, PN)):
+        hl = k in (0, 1, 2, 3)
+        sub = '<span class="sub">Seu time age ou seus agentes executam</span>' if (k == 3 and "sub" in allp) else ""
+        inner = f'<div class="nd"><span class="b {"n" if hl else "w"}">{lu(ic, "#05131C" if hl else "#406500")}</span><p>{name}</p>{sub}</div>'
+        h += wrap(f"f{k}", x, y, "translate(-50%,-26px)", inner)
+    x0, y0 = PN[0]
+    h += wrap("q", x0 + 40, y0 - 40, "none", f'<div class="q">{lu("sparkles", "#406500", 13)}<span>Onde a receita trava?<br>E onde pode crescer?</span></div>')
+    op = "opacity:.14;" if ghost else ""
+    return f'<div class="dia" style="{op}">{h}</div>'
+
+
+def top(t, kw, d=0.0, badge=None):
+    b = AN(f'<span class="badge">{badge}</span>', d) if badge else ""
+    return f'<div class="top">{b}{AN(title(t, kw, "h1", "light"), d + (0.25 if badge else 0))}</div>'
+
+
+def below(inner, d):
+    return f'<div class="below">{AN(inner, d)}</div>'
+
+
+def shot(f, w): return f'<div class="shot" style="width:{w}px"><img src="file://{CROPS}/{f}.png"></div>'
+
+
+def end(t): return f'<i data-end="{t}"></i>'
+
+
+ALL = {"ring", "core", "f0", "f1", "f2", "f3", "f4", "f5", "p01", "p12", "p23", "q", "sub"}
+S = []
+# 1 · Gancho
+S.append(("light", f'''<div class="top" style="top:300px;gap:18px">{AN('<span class="badge" style="align-self:flex-start">A nova forma de trabalhar com dados</span>', 0.1)}
+{AN('<h1 class="display">Menos dashboard.</h1>', 0.5)}{AN(title("Mais respostas.", "Mais respostas.", "display", "light"), 1.3)}</div>{end(2.2)}''', None))
+
+# 2 · Fontes, conectadas -> convergem para o centro
+logos = [f"{L}/hubspot-color.svg", f"{L}/meta-color.svg", f"{L}/googleads-color.svg", f"{L}/shopify-color.svg", KOMMO, f"{L}/sap-color.svg", f"{L}/totvs-color.svg", None]
+lg = ""
+for i, f in enumerate(logos):
+    ang = -math.pi / 2 + 2 * math.pi * i / len(logos)
+    x, y = CX + 190 * math.cos(ang), CY + 150 * math.sin(ang)
+    inner = f'<img src="file://{f}">' if f else "+50"
+    lg += (f'<div class="pos" style="left:{x:.0f}px;top:{y:.0f}px;transform:translate(-50%,-50%)">'
+           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{0.5 + i * 0.14:.2f}s,2.6s">{inner}</div></div>')
+S.append(("light", f'''{top("Seus sistemas, conectados.", "conectados.")}
+<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:3.0s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
+{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 1.7)}{end(3.5)}''', None))
+
+# 3 · Centro
+S.append(("light", f'''{top("A 4metrics transforma tudo em métricas oficiais.", "métricas oficiais.")}
+{dia({"core"}, {"ring": 0.4})}{end(2.4)}''', None))
+
+# 4 · Pergunta
+S.append(("light", f'''{top("Você pergunta.", "pergunta.")}
+{dia({"core", "ring"}, {"f0": 0.5, "q": 1.1})}{end(1.8)}''', None))
+
+# 5 · Resposta
+S.append(("light", f'''{top("A IA encontra gargalos e oportunidades.", "gargalos e oportunidades.")}
+{dia({"core", "ring", "f0", "q"}, {"p01": 0.5, "f1": 0.8})}
+{below(shot("c-gargalo-card-t", 420), 1.4)}''', None))
+
+# 6 · Ação
+S.append(("light", f'''{top("E entrega o próximo passo.", "o próximo passo.")}
+{dia({"core", "ring", "f0", "q", "p01", "f1"}, {"p12": 0.5, "f2": 0.8})}
+<div style="position:absolute;left:24px;top:590px">{AN(shot("c-passo-aplicar", 250), 1.4)}</div>''', None))
+
+# 7 · Execução
+ais = '<div class="row" style="gap:10px;justify-content:center">' + "".join(f'<span class="lg"><img src="file://{AIL}/{a}.svg"></span>' for a in ("claude", "openai", "gemini", "copilot")) + "</div>"
+S.append(("light", f'''{top("Na sua IA, via MCP. Seu time age ou seus agentes executam.", "Seu time age ou seus agentes executam.")}
+{dia({"core", "ring", "f0", "q", "p01", "f1", "p12", "f2"}, {"p23": 0.6, "f3": 0.9, "sub": 0.9})}
+{below(ais, 1.5)}''', None))
+
+# 8 · Visão geral
+chips = '<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center">' + "".join(f'<span class="chipx">{lu(i, "#406500", 15)}{t}</span>' for i, t in (("layout-dashboard", "Na plataforma"), ("bot", "Na sua IA, via MCP"), ("users", "Nos seus agentes"))) + "</div>"
+S.append(("light", f'''{top("Tudo no mesmo número oficial.", "número oficial.")}
+{dia(ALL - {"f4", "f5"}, {"f4": 0.5, "f5": 0.7})}
+<div class="below" style="gap:12px">{AN('<p class="body" style="text-align:center;font-weight:600">Os especialistas da 4metrics constroem.<br><span style="color:#406500">Você só usa.</span></p>', 1.3)}{AN(chips, 1.8)}</div>''', None))
+
+# 9 · CTA
+S.append(("lima", f'''<div class="top" style="top:330px;gap:22px;align-items:flex-start">{AN(title("Agende uma conversa.", "", "display", "lima"), 0.5)}{AN('<p class="h2" style="color:#1F3A12">Link na bio.</p>', 1.0)}</div>{end(1.8)}''', None))
+
+import reelkit
+READ = iter([1.4, 1.2, 1.8, 1.4, 2.2, 2.4, 2.6, 3.0, 2.2])
+reelkit.visible_words = lambda h: int(next(READ) * 3)
+
+if __name__ == "__main__":
+    out, t = render("como-funciona-4metrics", S, "/home/claude/out/reels-como-funciona")
+    print(out, round(t, 1))
