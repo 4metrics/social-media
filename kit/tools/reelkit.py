@@ -102,7 +102,7 @@ def render(slug, scenes, outdir, final=None):
             open(f"{W}/{name}.html", "w").write(html)
             pg.goto(f"file://{W}/{name}.html"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(350)
             info = pg.evaluate("""()=>{let l=0,c=[];[...document.querySelectorAll('.a')].forEach((e,i)=>{const d=e.dataset.d?parseFloat(e.dataset.d):0.15+i*0.35;e.style.setProperty('--d',d+'s');l=Math.max(l,d);if(e.querySelector('.card,.lg,.pill,.n,.bubble')||e.classList.contains('card'))c.push(d+0.15)});
-              document.querySelectorAll('[data-sw]').forEach(e=>{const s=parseFloat(e.dataset.sw);e.style.setProperty('--sw',s+'s');l=Math.max(l,s)});return {last:l+0.8,cards:c}}""")
+              document.querySelectorAll('[data-end]').forEach(e=>{l=Math.max(l,parseFloat(e.dataset.end))});document.querySelectorAll('[data-sw]').forEach(e=>{const s=parseFloat(e.dataset.sw);e.style.setProperty('--sw',s+'s');l=Math.max(l,s)});return {last:l+0.8,cards:c}}""")
             anim = info["last"]
             dur = anim + min(max(visible_words(h) / 3.0, 1.6), 4.2)
             fr = f"{W}/fr"; shutil.rmtree(fr, ignore_errors=True); os.makedirs(fr)

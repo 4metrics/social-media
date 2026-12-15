@@ -1,5 +1,5 @@
 # Padrão sonoro da 4metrics para Reels e animados.
-# Trilha: kit/audio/trilha-4metrics.mp3 (120 BPM, eletrônica com energia; entra no beat aos ~2 s).
+# Trilha: kit/audio/trilha-4metrics.mp3 (92 BPM, Rhodes, baixo e groove leve). Alternativa mais rápida: trilha-4metrics-energia.mp3.
 # Assinatura sonora: kit/audio/logo-4metrics.mp3 (4 plucks subindo = os 4 pontos do símbolo + grave), sempre na tela final.
 # Efeitos: whoosh em cada troca de tela, pop quando um card entra, swipe em riscos e destaques.
 # Mix: trilha -14 LUFS sem narração; com narração a trilha desce para ~18% e a voz fica na frente.
@@ -9,7 +9,7 @@ import argparse, os, subprocess
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "audio")
 TRILHA, LOGO = f"{A}/trilha-4metrics.mp3", f"{A}/logo-4metrics.mp3"
 WHOOSH, POP, SWIPE = f"{A}/whoosh.wav", f"{A}/pop.wav", f"{A}/swipe.wav"
-INICIO_TRILHA = 1.0  # o riser começa aqui e o beat entra 1 s depois
+INICIO_TRILHA = 0.0  # trilha padrão (92 BPM, quente) já começa no groove
 
 
 def dur(p):
