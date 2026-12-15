@@ -1,31 +1,62 @@
-# Post adaptado (owner 2026-12-15) da ideia "o contexto é proprietário" (Strattum), com a solução e o tom da 4metrics:
-# seus sistemas -> 4metrics (número oficial + contexto) -> a IA encontra o gargalo (card real) -> na sua IA ou nos seus agentes.
-import sys
+# Post adaptado (owner 2026-12-15): desenho radial como a ontologia da Strattum, mas com as funcionalidades da 4metrics.
+# Centro: contexto do negócio. Anel interno: o que a 4metrics modela. Anel externo: o que ela entrega. Textos em Inter (MIV).
+import math, sys, json
 sys.path.insert(0, "/home/claude/social-media/kit/tools")
 exec(open("/home/claude/social-media/kit/tools/capas_v4.py").read().split("def foco(")[0])
+LU = json.load(open("/home/claude/social-media/kit/tools/lucide_extra.json"))
+def lu(n, c, s=22): return f'<svg viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{LU[n]}</svg>'
 D.CSS += """
-.flow{position:absolute;left:32px;right:32px;top:236px;bottom:26px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.flow .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#4F5B63;margin-bottom:6px;text-align:center}
-.dark .flow .lbl{color:#9FB0BA}
-.flow .row{display:flex;gap:10px;justify-content:center}
-.flow .node{width:44px;height:44px;border-radius:12px}.flow .node img{width:22px;height:22px}
-.flow .ln{display:block;width:2px;height:22px;background:repeating-linear-gradient(#92C549 0 5px,transparent 5px 9px)}
+.rad{position:absolute;left:0;right:0;top:206px;height:452px}
+.rad .ch{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #D5E6C0;border-radius:6px;padding:3px 8px;font-family:'Inter',sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C;white-space:nowrap}
+.rad .nd{position:absolute;transform:translate(-50%,-26px);display:flex;flex-direction:column;align-items:center;gap:5px;width:150px}
+.rad .nd .b{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(5,19,28,.12)}
+.rad .nd .b.w{background:#fff;border:1px solid #E1E7E4}.rad .nd .b.n{background:#05131C}
+.rad .nd p{margin:0;font-family:'Inter',sans-serif;font-size:12px;line-height:15px;font-weight:600;color:#05131C;text-align:center;background:#fff;border-radius:4px;padding:1px 5px}
+.rad .nd .mini{display:flex;gap:5px;background:#fff;border:1px solid #E1E7E4;border-radius:999px;padding:3px 7px}.rad .nd .mini img{width:13px;height:13px}
+.rad .core{position:absolute;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:999px;background:#05131C;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;line-height:15px;box-shadow:0 0 0 10px rgba(146,197,73,.18),0 20px 50px rgba(5,19,28,.25)}
+.dark .rad .ch{background:#0B1F2A;border-color:#2C4A22;color:#fff}
+.dark .rad .nd p{color:#fff;background:#05131C}
+.dark .rad .nd .b.n{background:#92C549}
+.dark .rad .core{background:#92C549;color:#05131C}
 """
-BOT = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#406500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>'
+
+def radial(th):
+    W, H, cx, cy = 540, 452, 270, 206
+    a1, b1, a2, b2 = 148, 96, 206, 164
+    ctx = ["Métricas oficiais", "Regras do negócio", "Metas", "Permissões", "Fontes conectadas", "Aprendizados"]
+    feats = [("layout-dashboard", "Painéis oficiais"), ("trending-up", "Gargalos e<br>oportunidades"), ("list-checks", "Próximos passos"),
+             ("bot", "Na sua IA, via MCP"), ("bell-ring", "Envios e alertas"), ("sparkles", "Pergunte")]
+    p = lambda a, b, k, off: (cx + a * math.cos(2 * math.pi * k / 6 + off), cy + b * math.sin(2 * math.pi * k / 6 + off))
+    pc = [p(a1, b1, k, -math.pi / 2 + math.pi / 6) for k in range(6)]
+    pn = [p(a2, b2, k, -math.pi / 2) for k in range(6)]
+    ln = "#92C549"
+    svg = f'<svg width="{W}" height="{H}" style="position:absolute;left:0;top:0">'
+    svg += f'<ellipse cx="{cx}" cy="{cy}" rx="{a1}" ry="{b1}" fill="rgba(146,197,73,.07)" stroke="{ln}" stroke-opacity=".45"/>'
+    svg += f'<ellipse cx="{cx}" cy="{cy}" rx="{a2}" ry="{b2}" fill="none" stroke="{ln}" stroke-opacity=".35" stroke-dasharray="3 6"/>'
+    for k, (x, y) in enumerate(pn):
+        for j in (k, (k - 1) % 6):
+            a, b = pc[j]
+            svg += f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{a:.1f}" y2="{b:.1f}" stroke="{ln}" stroke-opacity=".55" stroke-width="1.2"/>'
+    for a, b in pc:
+        svg += f'<line x1="{cx}" y1="{cy}" x2="{a:.1f}" y2="{b:.1f}" stroke="{ln}" stroke-opacity=".55" stroke-width="1.2"/><circle cx="{a:.1f}" cy="{b:.1f}" r="3" fill="{ln}"/>'
+    svg += "</svg>"
+    sym = "4metrics-simbolo.svg" if th == "dark" else "4metrics-simbolo-negativo.svg"
+    html = svg + f'<div class="core" style="left:{cx}px;top:{cy}px"><img src="file://{D.LOGOS}/{sym}" style="height:22px">Contexto do<br>negócio</div>'
+    html += "".join(f'<span class="ch" style="left:{x:.0f}px;top:{y:.0f}px">{t}</span>' for t, (x, y) in zip(ctx, pc))
+    dark = th == "dark"
+    for k, ((ic, name), (x, y)) in enumerate(zip(feats, pn)):
+        filled = k % 2 == 1
+        col = ("#05131C" if dark else "#fff") if filled else "#406500"
+        mini = ""
+        if ic == "bot":
+            mini = '<span class="mini">' + "".join(f'<img src="file://{AIL}/{a}.svg">' for a in ["claude", "openai", "gemini", "copilot"]) + "</span>"
+        html += f'<div class="nd" style="left:{x:.0f}px;top:{y:.0f}px"><span class="b {"n" if filled else "w"}">{lu(ic, col)}</span><p>{name}</p>{mini}</div>'
+    return f'<div class="rad">{html}</div>'
 
 def post(name, th):
-    srcs = ["hubspot-color", "meta-color", "googleads-color", "shopify-color", "sap-color", "totvs-color"]
-    ais = "".join(f'<span class="node"><img src="file://{AIL}/{a}.svg"></span>' for a in ["claude", "openai", "gemini", "copilot"])
-    sym = "4metrics-simbolo.svg" if th == "dark" else "4metrics-simbolo-negativo.svg"
-    ln = '<i class="ln"></i>'
     frame(name, "fe", th, f'''{top("Contexto", th)}
-<div style="margin-top:22px">{title("A IA é a mesma para todos. O número oficial é só seu.", "O número oficial é só seu.", "h1", th)}</div>
-<div class="flow">
-<div><p class="lbl">Seus sistemas</p><div class="row">{"".join(f'<span class="node"><img src="file://{LG}/{s}.svg"></span>' for s in srcs)}</div></div>{ln}
-<div class="hub"><img src="file://{D.LOGOS}/{sym}" style="height:20px">Número oficial + contexto do negócio</div>{ln}
-<div style="width:400px"><p class="lbl">A IA da 4metrics encontra</p>{img("c-gargalo-card-t", 400)}</div>{ln}
-<div><p class="lbl">No time ou nos seus agentes, via MCP</p><div class="row">{ais}<span class="node">{BOT}</span></div></div>
-</div>''', foot=False)
+<div style="margin-top:22px">{title("A IA é a mesma para todos. O contexto é só seu.", "O contexto é só seu.", "h1", th)}</div>
+{radial(th)}''', foot=False)
 
 post("1215-contexto-proprio-light", "light")
 post("1215-contexto-proprio-dark", "dark")
