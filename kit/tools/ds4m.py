@@ -169,3 +169,13 @@ def render(outdir, html_name="all.html"):
             if res[i]: problems.append((name, res[i]))
         b.close()
     return problems
+
+CSS += """
+/* owner 2026-12-15: selo de seção como o site (azul-noite, raio 6px, símbolo de quatro pontos); no escuro e na foto, branco */
+.f>.badge{display:inline-flex;align-items:center;gap:7px;border-radius:6px;padding:5px 12px 5px 9px;font-size:13px;line-height:18px;font-weight:500;border:none}
+.f>.badge::before{content:"";width:15px;height:15px;flex:none}
+.f.light>.badge,.f.lima>.badge{background:#05131C;color:#fff}
+.f.light>.badge::before,.f.lima>.badge::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='19' cy='19' r='7' fill='%23F4F7F5'/%3E%3Ccircle cx='19' cy='45' r='7' fill='%23F4F7F5'/%3E%3Ccircle cx='45' cy='45' r='7' fill='%23F4F7F5'/%3E%3Ccircle cx='45' cy='19' r='9' fill='%2392C549'/%3E%3C/svg%3E") center/contain no-repeat}
+.f.dark>.badge,.f.photo>.badge{background:#fff;color:#05131C}
+.f.dark>.badge::before,.f.photo>.badge::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='19' cy='19' r='7' fill='%2305131C'/%3E%3Ccircle cx='19' cy='45' r='7' fill='%2305131C'/%3E%3Ccircle cx='45' cy='45' r='7' fill='%2305131C'/%3E%3Ccircle cx='45' cy='19' r='9' fill='%2392C549'/%3E%3C/svg%3E") center/contain no-repeat}
+"""
