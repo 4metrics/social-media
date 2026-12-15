@@ -10,14 +10,14 @@ D.CSS += """
 .rad .ch{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #D5E6C0;border-radius:6px;padding:3px 8px;font-family:'Inter',sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C;white-space:nowrap}
 .rad .nd{position:absolute;transform:translate(-50%,-26px);display:flex;flex-direction:column;align-items:center;gap:5px;width:150px}
 .rad .nd .b{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(5,19,28,.12)}
-.rad .nd .b.w{background:#fff;border:1px solid #E1E7E4}.rad .nd .b.n{background:#05131C}
+.rad .nd .b.w{background:#fff;border:1px solid #E1E7E4}.rad .nd .b.n{background:#92C549}
 .rad .nd p{margin:0;font-family:'Inter',sans-serif;font-size:12px;line-height:15px;font-weight:600;color:#05131C;text-align:center;background:#fff;border-radius:4px;padding:1px 5px}
 .rad .nd .mini{display:flex;gap:5px;background:#fff;border:1px solid #E1E7E4;border-radius:999px;padding:3px 7px}.rad .nd .mini img{width:13px;height:13px}
-.rad .core{position:absolute;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:999px;background:#05131C;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;line-height:15px;box-shadow:0 0 0 10px rgba(146,197,73,.18),0 20px 50px rgba(5,19,28,.25)}
+.rad .core{position:absolute;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:999px;background:#fff;color:#05131C;border:1px solid #D5E6C0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;line-height:15px;box-shadow:0 0 0 10px rgba(146,197,73,.18),0 20px 50px rgba(5,19,28,.25)}
 .dark .rad .ch{background:#0B1F2A;border-color:#2C4A22;color:#fff}
 .dark .rad .nd p{color:#fff;background:#05131C}
 .dark .rad .nd .b.n{background:#92C549}
-.dark .rad .core{background:#92C549;color:#05131C}
+.dark .rad .core{background:#fff;color:#05131C}
 """
 
 def radial(th):
@@ -40,13 +40,13 @@ def radial(th):
     for a, b in pc:
         svg += f'<line x1="{cx}" y1="{cy}" x2="{a:.1f}" y2="{b:.1f}" stroke="{ln}" stroke-opacity=".55" stroke-width="1.2"/><circle cx="{a:.1f}" cy="{b:.1f}" r="3" fill="{ln}"/>'
     svg += "</svg>"
-    sym = "4metrics-simbolo.svg" if th == "dark" else "4metrics-simbolo-negativo.svg"
+    sym = "4metrics-simbolo.svg"
     html = svg + f'<div class="core" style="left:{cx}px;top:{cy}px"><img src="file://{D.LOGOS}/{sym}" style="height:22px">Contexto do<br>negócio</div>'
     html += "".join(f'<span class="ch" style="left:{x:.0f}px;top:{y:.0f}px">{t}</span>' for t, (x, y) in zip(ctx, pc))
     dark = th == "dark"
     for k, ((ic, name), (x, y)) in enumerate(zip(feats, pn)):
         filled = k % 2 == 1
-        col = ("#05131C" if dark else "#fff") if filled else "#406500"
+        col = "#05131C" if filled else "#406500"
         mini = ""
         if ic == "bot":
             mini = '<span class="mini">' + "".join(f'<img src="file://{AIL}/{a}.svg">' for a in ["claude", "openai", "gemini", "copilot"]) + "</span>"
