@@ -18,7 +18,7 @@ D.CSS += """
 .split{display:grid;gap:12px}.side{border-radius:16px;padding:16px 18px;display:grid;gap:8px}
 .side.sem{background:#F1F4F2;border:1px dashed #C9D2CD}.side.com{background:#fff;border:1.5px solid #92C549;box-shadow:0 0 24px rgba(146,197,73,.25)}
 .illu{border-radius:18px;overflow:hidden;background:#EEF3EF}
-.story{font-family:'Plus Jakarta Sans';font-weight:600;font-size:30px;line-height:39px;letter-spacing:-0.02em;color:#05131C}
+.story{font-family:'Plus Jakarta Sans';font-weight:600;font-size:30px;line-height:39px;letter-spacing:-0.03em;color:#05131C}
 .fact{border-left:6px solid #92C549;padding-left:18px}
 """
 D.LUCIDE.update({"message": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'})
