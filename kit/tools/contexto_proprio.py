@@ -12,7 +12,7 @@ D.CSS += """
 .rad .nd .b{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(5,19,28,.12)}
 .rad .nd .b.w{background:#fff;border:1px solid #E1E7E4}.rad .nd .b.n{background:#92C549;box-shadow:0 0 0 6px rgba(146,197,73,.22),0 12px 28px rgba(64,101,0,.25)}
 .rad .nd p{margin:0;font-family:'Inter',sans-serif;font-size:12px;line-height:15px;font-weight:600;color:#05131C;text-align:center;background:#fff;border-radius:4px;padding:1px 5px}
-.rad .nd .mini{display:inline-flex;gap:3px;margin-left:2px}.rad .nd .mini img{width:12px!important;height:12px!important}.rad .nd .acts{display:flex;gap:6px;white-space:nowrap}.rad .nd .act{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px dashed #92C549;border-radius:6px;padding:3px 8px;font-family:Inter,sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C}.rad .nd .mini img{width:13px;height:13px}
+.rad .nd .mini{display:inline-flex;gap:3px;margin-left:2px}.rad .nd .mini img{width:12px!important;height:12px!important}.rad .nd .acts{display:flex;gap:46px;white-space:nowrap;margin-top:21px}.rad .nd .rays{position:absolute;left:50%;margin-left:-185px;top:52px}.rad .nd.ia p{position:absolute;right:calc(50% + 36px);top:17px;white-space:nowrap}.rad .nd .act svg{flex-shrink:0}.rad .nd .act{box-sizing:border-box;justify-content:center;display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px dashed #92C549;border-radius:6px;padding:3px 8px;font-family:Inter,sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C}.rad .nd .mini img{width:13px;height:13px}
 .rad .core{position:absolute;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:999px;background:#fff;color:#05131C;border:1px solid #D5E6C0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;line-height:15px;box-shadow:0 0 0 10px rgba(146,197,73,.18),0 20px 50px rgba(5,19,28,.25)}
 .dark .rad .ch{background:#0B1F2A;border-color:#2C4A22;color:#fff}
 .dark .rad .nd p{color:#fff;background:#05131C}
@@ -56,14 +56,15 @@ def radial(th):
         mini = ""
         if ic == "bot":
             logos = "".join(f'<img src="file://{AIL}/{a}.svg">' for a in ["claude", "openai", "gemini", "copilot"])
-            mini = (f'<span class="acts"><span class="act">{lu("users", "#406500", 14)}Seu time age</span>'
-                    f'<span class="act">{lu("bot", "#406500", 14)}Seus agentes executam<span class="mini">{logos}</span></span></span>')
-        html += f'<div class="nd" style="left:{x:.0f}px;top:{y:.0f}px"><span class="b {"n" if filled else "w"}">{lu(ic, col)}</span><p>{name}</p>{mini}</div>'
+            ray = ('<svg class="rays" width="370" height="26"><path d="M185 0 L52 26 M185 0 L260 26" stroke="#92C549" stroke-width="2" stroke-dasharray="5 4" fill="none"/></svg>')
+            mini = ray + (f'<span class="acts"><span class="act" style="width:104px">{lu("users", "#406500", 14)}Seu time age</span>'
+                    f'<span class="act" style="width:220px">{lu("bot", "#406500", 14)}Seus agentes executam<span class="mini">{logos}</span></span></span>')
+        html += f'<div class="nd{" ia" if ic == "bot" else ""}" style="left:{x:.0f}px;top:{y:.0f}px"><span class="b {"n" if filled else "w"}">{lu(ic, col)}</span><p>{name}</p>{mini}</div>'
     return f'<div class="rad">{html}</div>'
 
 def post(name, th):
     frame(name, "fe", th, f'''{top("Contexto", th)}
-<div style="margin-top:22px">{title("A IA é a mesma para todos. O contexto é só seu.", "O contexto é só seu.", "h1", th)}</div>
+<div style="margin-top:22px">{title("Todos têm a mesma IA.<br>O contexto é seu.", "O contexto é seu.", "h1", th)}</div>
 {radial(th)}''', foot=False)
 
 post("1215-contexto-proprio-light", "light")
