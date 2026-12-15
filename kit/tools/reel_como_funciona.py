@@ -32,6 +32,7 @@ D.CSS += """
 .below{position:absolute;left:32px;right:32px;top:728px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .shot{border-radius:14px;overflow:hidden;border:1px solid #E1E7E4;box-shadow:0 20px 50px rgba(5,19,28,.16);background:#fff}.shot img{display:block;width:100%}
 .top{position:absolute;left:32px;right:32px;top:120px;display:flex;flex-direction:column;gap:14px}
+.ui2{display:flex!important;flex-direction:column;gap:8px;align-items:stretch;height:auto!important}.ui2>*{margin:0!important;flex:none}.ui2>span{align-self:flex-start}
 .chipx{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #D5E6C0;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600;color:#05131C}
 """
 
@@ -100,6 +101,24 @@ def below(inner, d):
 def shot(f, w): return f'<div class="shot" style="width:{w}px"><img src="file://{CROPS}/{f}.png"></div>'
 
 
+TD = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>'
+CK = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#05131C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+AR = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+CL = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#4F5B63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>'
+# Cards da plataforma recriados em HTML (mesmo texto e estilo dos prints reais), para ficarem nítidos no vídeo
+GARGALO = (f'<div class="ui2" style="width:430px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #E1E7E4;box-shadow:0 20px 50px rgba(5,19,28,.16)">'
+           f'<div class="row" style="gap:8px"><span style="display:inline-flex;align-items:center;gap:4px;border:1px solid #F3C9C4;background:#FDF0EE;color:#05131C;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600">{TD}Gargalo</span>'
+           f'<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#4F5B63"><i style="width:6px;height:6px;border-radius:9px;background:#C8372D;display:block"></i>Crítico</span></div>'
+           f'<p style="font-size:15px;line-height:20px;font-weight:600;color:#05131C">Queda de 31,3% na receita de origem Orgânica</p>'
+           f'<p style="font-size:13px;line-height:18px;color:#4F5B63">→ No Shopify, cadastrar novas palavras-chave de busca orgânica…</p></div>')
+PASSO = (f'<div class="ui2" style="width:300px;background:#F1F8E8;border:1px solid #B9DC8E;border-radius:14px;padding:14px 16px;box-shadow:0 20px 50px rgba(5,19,28,.16)">'
+         f'<div class="row" style="gap:8px"><span style="width:20px;height:20px;border-radius:999px;background:#5E8E2A;display:inline-flex;align-items:center;justify-content:center">{AR}</span>'
+         f'<span style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#406500">PRÓXIMO PASSO</span></div>'
+         f'<span style="justify-self:start;display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #D5E6C0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500;color:#05131C">{CK}Aplicar já</span>'
+         f'<p style="font-size:14px;line-height:20px;font-weight:500;color:#05131C">No RD Station CRM, extrair a lista de negócios que estão parados na etapa de Avaliação agendada há mais de 3 dias para que as consultoras façam contato ativo de confirmação e medir a taxa de comparecimento em 7 dias.</p>'
+         f'<p style="font-size:12px;color:#4F5B63">4.833 negócios em Avaliação feita</p>'
+         f'<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#4F5B63">{CL}Fiz este passo</span></div>')
+
 def end(t): return f'<i data-end="{t}"></i>'
 
 
@@ -117,10 +136,10 @@ for i, f in enumerate(logos):
     x, y = CX + 190 * math.cos(ang), CY + 150 * math.sin(ang)
     inner = f'<img src="file://{f}">' if f else "+50"
     lg += (f'<div class="pos" style="left:{x:.0f}px;top:{y:.0f}px;transform:translate(-50%,-50%)">'
-           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{0.5 + i * 0.14:.2f}s,2.6s">{inner}</div></div>')
+           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{2.3 + i * 0.8:.2f}s,10.0s">{inner}</div></div>')
 S.append(("light", f'''{top("Seus sistemas, conectados.", "conectados.")}
-<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:3.0s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
-{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 1.7)}{end(3.5)}''', None))
+<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:10.4s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
+{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 8.4)}{end(11.0)}''', None))
 
 # 3 · Centro
 S.append(("light", f'''{top("A 4metrics transforma tudo em métricas oficiais.", "métricas oficiais.")}
@@ -133,12 +152,12 @@ S.append(("light", f'''{top("Você pergunta.", "pergunta.")}
 # 5 · Resposta
 S.append(("light", f'''{top("A IA encontra gargalos e oportunidades.", "gargalos e oportunidades.")}
 {dia({"core", "ring", "f0", "q"}, {"p01": 0.5, "f1": 0.8})}
-{below(shot("c-gargalo-card-t", 420), 1.4)}''', None))
+{below(GARGALO, 1.4)}''', None))
 
 # 6 · Ação
 S.append(("light", f'''{top("E entrega o próximo passo.", "o próximo passo.")}
 {dia({"core", "ring", "f0", "q", "p01", "f1"}, {"p12": 0.5, "f2": 0.8})}
-<div style="position:absolute;left:24px;top:590px">{AN(shot("c-passo-aplicar", 250), 1.4)}</div>''', None))
+<div style="position:absolute;left:20px;top:575px">{AN(PASSO, 1.4)}</div>''', None))
 
 # 7 · Execução
 ais = '<div class="row" style="gap:10px;justify-content:center">' + "".join(f'<span class="lg"><img src="file://{AIL}/{a}.svg"></span>' for a in ("claude", "openai", "gemini", "copilot")) + "</div>"
@@ -155,9 +174,41 @@ S.append(("light", f'''{top("Tudo no mesmo número oficial.", "número oficial."
 # 9 · CTA
 S.append(("lima", f'''<div class="top" style="top:330px;gap:22px;align-items:flex-start">{AN(title("Agende uma conversa.", "", "display", "lima"), 0.5)}{AN('<p class="h2" style="color:#1F3A12">Link na bio.</p>', 1.0)}</div>{end(1.8)}''', None))
 
-import reelkit
-READ = iter([1.4, 1.2, 1.8, 1.4, 2.2, 2.4, 2.6, 3.0, 2.2])
-reelkit.visible_words = lambda h: int(next(READ) * 3)
+import reelkit, re, subprocess
+NARR = "/home/claude/out/reels-como-funciona/narr.mp3"
+SEG = [(0.03, 4.40), (5.89, 17.25), (18.72, 22.67), (24.13, 27.21), (28.78, 31.07), (32.65, 34.18), (35.71, 40.86), (42.46, 48.33), (49.83, 52.60)]
+LEAD = 0.3
+
+def anim_of(h):
+    v = [float(x) for x in re.findall(r'data-d="([\d.]+)"', h)] + [float(x) for x in re.findall(r'data-end="([\d.]+)"', h)]
+    return (max(v) if v else 0) + 0.8
+
+# cada cena dura o suficiente para a narração dela (fala começa LEAD s após o corte)
+READS, STARTS, t0 = [], [], 0.0
+for k, (th, body, ph) in enumerate(S):
+    need = LEAD + (SEG[k][1] - SEG[k][0]) + 0.6
+    a = anim_of(body)
+    if need - a > 4.2:
+        body += f'<i data-end="{need - 4.2 - 0.8:.2f}"></i>'; S[k] = (th, body, ph); a = anim_of(body)
+    r = min(max(need - a, 1.6), 4.2)
+    READS.append(r)
+    n = int(round(a * 30)); dur = a + r
+    STARTS.append(t0); t0 += n / 30 + round((dur - n / 30) * 30) / 30
+_it = iter(READS)
+reelkit.visible_words = lambda h: int(round(next(_it) * 3 * 1000)) / 1000 * 1  # read = words/3
+
+def build_narr(out):
+    ins, fl = [], []
+    for k, (a, b) in enumerate(SEG):
+        ins += ["-ss", f"{max(a - 0.05, 0):.2f}", "-to", f"{b + 0.15:.2f}", "-i", NARR]
+        d = int((STARTS[k] + LEAD) * 1000)
+        fl.append(f"[{k}:a]aresample=48000,adelay={d}|{d}[n{k}]")
+    fl.append("".join(f"[n{k}]" for k in range(len(SEG))) + f"amix=inputs={len(SEG)}:normalize=0[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(fl), "-map", "[a]", "-ac", "2", out], check=True)
+    return out
+
+_mix = reelkit.trilha4m.mix
+reelkit.trilha4m.mix = lambda v, out, cortes=(), pops=(): _mix(v, out, cortes=cortes, pops=pops, narracao=build_narr("/home/claude/out/reels-como-funciona/narr-sync.wav"))
 
 if __name__ == "__main__":
     out, t = render("como-funciona-4metrics", S, "/home/claude/out/reels-como-funciona")
