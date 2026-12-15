@@ -10,13 +10,13 @@ D.CSS += """
 .rad .ch{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #D5E6C0;border-radius:6px;padding:3px 8px;font-family:'Inter',sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C;white-space:nowrap}
 .rad .nd{position:absolute;transform:translate(-50%,-26px);display:flex;flex-direction:column;align-items:center;gap:5px;width:150px}
 .rad .nd .b{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(5,19,28,.12)}
-.rad .nd .b.w{background:#fff;border:1px solid #E1E7E4}.rad .nd .b.n{background:#92C549}
+.rad .nd .b.w{background:#fff;border:1px solid #E1E7E4}.rad .nd .b.n{background:#92C549;box-shadow:0 0 0 6px rgba(146,197,73,.22),0 12px 28px rgba(64,101,0,.25)}
 .rad .nd p{margin:0;font-family:'Inter',sans-serif;font-size:12px;line-height:15px;font-weight:600;color:#05131C;text-align:center;background:#fff;border-radius:4px;padding:1px 5px}
 .rad .nd .mini{display:flex;gap:5px;background:#fff;border:1px solid #E1E7E4;border-radius:999px;padding:3px 7px}.rad .nd .mini img{width:13px;height:13px}
 .rad .core{position:absolute;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:999px;background:#fff;color:#05131C;border:1px solid #D5E6C0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;line-height:15px;box-shadow:0 0 0 10px rgba(146,197,73,.18),0 20px 50px rgba(5,19,28,.25)}
 .dark .rad .ch{background:#0B1F2A;border-color:#2C4A22;color:#fff}
 .dark .rad .nd p{color:#fff;background:#05131C}
-.dark .rad .nd .b.n{background:#92C549}
+.dark .rad .nd .b.n{background:#92C549;box-shadow:0 0 0 6px rgba(146,197,73,.22),0 12px 28px rgba(64,101,0,.25)}
 .dark .rad .core{background:#fff;color:#05131C}
 """
 
@@ -39,13 +39,19 @@ def radial(th):
             svg += f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{a:.1f}" y2="{b:.1f}" stroke="{ln}" stroke-opacity=".55" stroke-width="1.2"/>'
     for a, b in pc:
         svg += f'<line x1="{cx}" y1="{cy}" x2="{a:.1f}" y2="{b:.1f}" stroke="{ln}" stroke-opacity=".55" stroke-width="1.2"/><circle cx="{a:.1f}" cy="{b:.1f}" r="3" fill="{ln}"/>'
+    # caminho em destaque: Gargalos e oportunidades -> Próximos passos -> Na sua IA (owner 2026-12-15)
+    e = lambda deg: (cx + a2 * math.cos(math.radians(deg)), cy + b2 * math.sin(math.radians(deg)))
+    svg += f'<defs><marker id="ah{th}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{ln}"/></marker></defs>'
+    for d0, d1 in ((-30 + 14, 30 - 14), (30 + 14, 90 - 13)):
+        (x0, y0), (x1, y1) = e(d0), e(d1)
+        svg += f'<path d="M{x0:.1f} {y0:.1f} A{a2} {b2} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" stroke="{ln}" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ah{th})"/>'
     svg += "</svg>"
     sym = "4metrics-simbolo.svg"
     html = svg + f'<div class="core" style="left:{cx}px;top:{cy}px"><img src="file://{D.LOGOS}/{sym}" style="height:22px">Contexto do<br>negócio</div>'
     html += "".join(f'<span class="ch" style="left:{x:.0f}px;top:{y:.0f}px">{t}</span>' for t, (x, y) in zip(ctx, pc))
     dark = th == "dark"
     for k, ((ic, name), (x, y)) in enumerate(zip(feats, pn)):
-        filled = k % 2 == 1
+        filled = k in (1, 2, 3)
         col = "#05131C" if filled else "#406500"
         mini = ""
         if ic == "bot":
