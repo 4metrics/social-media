@@ -13,7 +13,7 @@ D.CSS += """
 .rad .nd .b{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(5,19,28,.12)}
 .rad .nd .b.w{background:#fff;border:1px solid #E1E7E4}.rad .nd .b.n{background:#92C549;box-shadow:0 0 0 6px rgba(146,197,73,.22),0 12px 28px rgba(64,101,0,.25)}
 .rad .nd p{margin:0;font-family:'Inter',sans-serif;font-size:12px;line-height:15px;font-weight:600;color:#05131C;text-align:center;background:#fff;border-radius:4px;padding:1px 5px}
-.rad .nd .mini{display:inline-flex;gap:3px;margin-left:2px}.rad .nd .mini img{width:12px!important;height:12px!important}.rad .nd .acts{display:flex;gap:46px;white-space:nowrap;margin-top:21px}.rad .nd .rays{position:absolute;left:50%;margin-left:-185px;top:52px}.rad .nd.ia p{position:absolute;right:calc(50% + 36px);top:17px;white-space:nowrap}.rad .nd .act svg{flex-shrink:0}.rad .nd .act{box-sizing:border-box;justify-content:center;display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px dashed #92C549;border-radius:6px;padding:3px 8px;font-family:Inter,sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C}.rad .nd .mini img{width:13px;height:13px}
+.rad .nd .mini{display:inline-flex;gap:3px;margin-left:2px}.rad .nd .mini img{width:12px!important;height:12px!important}.rad .nd .acts{display:flex;gap:46px;white-space:nowrap;margin-top:21px}.rad .nd .rays{position:absolute;left:50%;margin-left:-185px;top:52px}.rad .nd.ia p{position:absolute;right:calc(50% + 36px);top:17px;white-space:nowrap}.rad .nd .act svg{flex-shrink:0}.rad .nd .act{box-sizing:border-box;justify-content:center;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #92C549;border-radius:2px 12px 12px 12px;padding:6px 10px;box-shadow:0 8px 20px rgba(5,19,28,.10);font-family:Inter,sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C}.rad .nd .mini img{width:13px;height:13px}
 .rad .core{position:absolute;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:999px;background:#fff;color:#05131C;border:1px solid #D5E6C0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;line-height:15px;box-shadow:0 0 0 10px rgba(146,197,73,.18),0 20px 50px rgba(5,19,28,.25)}
 .dark .rad .ch{background:#0B1F2A;border-color:#2C4A22;color:#fff}
 .dark .rad .nd p{color:#fff;background:#05131C}
@@ -43,7 +43,7 @@ def radial(th):
     # caminho em destaque: Gargalos e oportunidades -> Próximos passos -> Na sua IA (owner 2026-12-15)
     for k in (0, 1, 2):
         (x0, y0), (x1, y1) = pn[k], pn[k + 1]
-        svg += f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{ln}" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>'
+        svg += f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{ln}" stroke-opacity=".9" stroke-width="1.6"/>'
     svg += "</svg>"
     sym = "4metrics-simbolo.svg"
     html = svg + f'<div class="core" style="left:{cx}px;top:{cy}px"><img src="file://{D.LOGOS}/{sym}" style="height:22px">Métricas<br>oficiais</div>'
@@ -55,9 +55,9 @@ def radial(th):
         mini = ""
         if ic == "bot":
             logos = "".join(f'<img src="file://{AIL}/{a}.svg">' for a in ["claude", "openai", "gemini", "copilot"])
-            ray = ('<svg class="rays" width="370" height="26"><path d="M185 0 L52 26 M185 0 L260 26" stroke="#92C549" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round" fill="none"/></svg>')
+            ray = ('<svg class="rays" width="370" height="26"><path d="M185 0 L52 26 M185 0 L260 26" stroke="#92C549" stroke-opacity=".9" stroke-width="1.6" fill="none"/></svg>')
             mini = ray + (f'<span class="acts"><span class="act" style="width:104px">{lu("users", "#406500", 14)}Seu time age</span>'
-                    f'<span class="act" style="width:220px">{lu("bot", "#406500", 14)}Seus agentes executam<span class="mini">{logos}</span></span></span>')
+                    f'<span class="act" style="width:220px;border-radius:12px 2px 12px 12px">{lu("bot", "#406500", 14)}Seus agentes executam<span class="mini">{logos}</span></span></span>')
         html += f'<div class="nd{" ia" if ic == "bot" else ""}" style="left:{x:.0f}px;top:{y:.0f}px"><span class="b {"n" if filled else "w"}">{lu(ic, col)}</span><p>{name}</p>{mini}</div>'
     x0, y0 = pn[0]
     html += (f'<div class="q" style="left:{x0 + 40:.0f}px;top:{y0 - 40:.0f}px">{lu("sparkles", "#406500", 13)}'
