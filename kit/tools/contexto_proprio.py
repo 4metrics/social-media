@@ -7,7 +7,7 @@ LU = json.load(open("/home/claude/social-media/kit/tools/lucide_extra.json"))
 def lu(n, c, s=22): return f'<svg viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{LU[n]}</svg>'
 D.CSS += """
 .rad .q{position:absolute;display:flex;gap:6px;align-items:flex-start;background:#fff;border:1px solid #92C549;border-radius:12px 12px 12px 2px;padding:6px 10px;font-family:Inter,sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C;box-shadow:0 8px 20px rgba(5,19,28,.10)}.rad .q svg{flex-shrink:0;margin-top:1px}
-.rad{position:absolute;left:0;right:0;top:206px;height:452px}
+.rad{position:absolute;left:0;right:0;top:228px;height:452px;transform:scale(.9);transform-origin:50% 0}
 .rad .ch{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #D5E6C0;border-radius:6px;padding:3px 8px;font-family:'Inter',sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C;white-space:nowrap}
 .rad .nd{position:absolute;transform:translate(-50%,-26px);display:flex;flex-direction:column;align-items:center;gap:5px;width:150px}
 .rad .nd .b{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(5,19,28,.12)}
@@ -79,7 +79,7 @@ def post(name, th):
 <div style="margin-top:22px">{title("Menos dashboard.<br>Mais respostas.", "Mais respostas.", "h1", th)}</div>
 {radial(th)}''', foot=False)
 
-for VAR in ("rotulo", "nos"):
+for VAR in ("rotulo",):
     post(f"1215-contexto-{VAR}-light", "light")
     post(f"1215-contexto-{VAR}-dark", "dark")
 print(D.render("/home/claude/social-media/posts/2026-12/adaptacoes", "contexto.html"))
