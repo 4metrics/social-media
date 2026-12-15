@@ -137,10 +137,10 @@ for i, f in enumerate(logos):
     x, y = CX + 200 * math.cos(ang), CY + 160 * math.sin(ang)
     inner = ('<span style="font-size:10px;font-weight:700;color:#05131C">Sankhya</span>' if f == "TXT:Sankhya" else f'<img src="file://{f}">') if f else "+50"
     lg += (f'<div class="pos" style="left:{x:.0f}px;top:{y:.0f}px;transform:translate(-50%,-50%)">'
-           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{2.7 + i * 1.05:.2f}s,12.8s">{inner}</div></div>')
+           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{0.5 + i * 0.16:.2f}s,2.8s">{inner}</div></div>')
 S.append(("light", f'''{top("Seus sistemas, conectados.", "conectados.")}
-<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:13.2s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
-{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 11.1)}{end(13.6)}''', None))
+<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:3.2s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
+{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 1.9)}{end(3.7)}''', None))
 
 # 3 · Centro
 S.append(("light", f'''{top("A 4metrics transforma tudo em métricas oficiais.", "métricas oficiais.")}
@@ -175,46 +175,10 @@ S.append(("light", f'''{top("Tudo no mesmo número oficial.", "número oficial."
 # 9 · CTA
 S.append(("lima", f'''<div class="top" style="top:330px;gap:22px;align-items:flex-start">{AN(title("Agende uma conversa.", "", "display", "lima"), 0.5)}{AN('<p class="h2" style="color:#1F3A12">Link na bio.</p>', 1.0)}</div>{end(1.8)}''', None))
 
-import reelkit, re, subprocess
-NARR = "/home/claude/out/reels-como-funciona/narr3.mp3"  # narração regravada (speed 0.94, "fóur métrikis")
-SEG = [(0.03, 5.14), (6.75, 19.63), (21.25, 24.67), (26.49, 30.10), (31.76, 34.83), (36.43, 38.40), (39.52, 44.12), (45.85, 51.17), (52.76, 54.99)]
-LEAD = 0.3
-# tela 2 regravada (owner 2026-12-15): "SAP" se fala "sapi" e "TOTVS" se fala "tótus"
-# telas 5 e 7 regravadas: "IA" se fala "iá"
-IA = "/home/claude/out/reels-como-funciona/narr-ia.mp3"
-SRC = {}
-
-def anim_of(h):
-    v = [float(x) for x in re.findall(r'data-d="([\d.]+)"', h)] + [float(x) for x in re.findall(r'data-end="([\d.]+)"', h)]
-    return (max(v) if v else 0) + 0.8
-
-# cada cena dura o suficiente para a narração dela (fala começa LEAD s após o corte)
-READS, STARTS, t0 = [], [], 0.0
-for k, (th, body, ph) in enumerate(S):
-    need = LEAD + (SEG[k][1] - SEG[k][0]) + 0.6
-    a = anim_of(body)
-    if need - a > 4.2:
-        body += f'<i data-end="{need - 4.2 - 0.8:.2f}"></i>'; S[k] = (th, body, ph); a = anim_of(body)
-    r = min(max(need - a, 1.6), 4.2)
-    READS.append(r)
-    n = int(round(a * 30)); dur = a + r
-    STARTS.append(t0); t0 += n / 30 + round((dur - n / 30) * 30) / 30
-_it = iter(READS)
-reelkit.visible_words = lambda h: int(round(next(_it) * 3 * 1000)) / 1000 * 1  # read = words/3
-
-def build_narr(out):
-    ins, fl = [], []
-    for k, (a, b) in enumerate(SEG):
-        src = SRC.get(k, NARR)
-        ins += ["-ss", f"{max(a - 0.05, 0):.2f}", "-to", f"{b + 0.15:.2f}", "-i", src]
-        d = int((STARTS[k] + LEAD) * 1000)
-        fl.append(f"[{k}:a]aresample=48000,adelay={d}|{d}[n{k}]")
-    fl.append("".join(f"[n{k}]" for k in range(len(SEG))) + f"amix=inputs={len(SEG)}:normalize=0[a]")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(fl), "-map", "[a]", "-ac", "2", out], check=True)
-    return out
-
-_mix = reelkit.trilha4m.mix
-reelkit.trilha4m.mix = lambda v, out, cortes=(), pops=(): _mix(v, out, cortes=cortes, pops=pops, narracao=build_narr("/home/claude/out/reels-como-funciona/narr-sync.wav"))
+# owner 2026-12-15: versão final sem narração, só trilha e efeitos (a narração ficou em reels/como-funciona-narracao.mp3)
+import reelkit
+_it = iter([1.4, 1.2, 1.8, 1.4, 2.2, 2.4, 2.6, 3.0, 2.2])
+reelkit.visible_words = lambda h: next(_it) * 3
 
 if __name__ == "__main__":
     out, t = render("como-funciona-4metrics", S, "/home/claude/out/reels-como-funciona")
