@@ -12,7 +12,7 @@ def big(t, top, size=120, dot="#92C549"):
     return f'<p class="j" style="position:absolute;left:36px;right:36px;top:{top}px;font-size:{size}px;line-height:{int(size*0.96)}px;font-weight:800">{t}<span style="color:{dot}">.</span></p>'
 def g(t): return f'<span style="color:#92C549">{t}</span>'   # destaque em fundo escuro/foto
 def k(t): return f'<span class="k">{t}</span>'              # destaque em fundo claro
-def btn(t="Agendar diagnóstico", dark=True):
+def btn(t="Agende uma conversa", dark=True):
     st = "" if dark else "background:#92C549;color:#05131C"
     return f'<span class="btn" style="{st}">{t} {ic("arrow", 18)}</span>'
 def lima(): return light("#92C549", glow=False)
@@ -31,7 +31,7 @@ def badge(t, dark=False):
 def tagpos(html, top=40): return at(36, top, html)
 CTA_FEED = lambda title, sub: (lima() + f'<div style="position:absolute;left:36px;right:36px;top:200px"><h1 class="j" style="font-size:44px;line-height:50px">{title}</h1>'
                                f'<p style="font-size:19px;line-height:28px;margin-top:16px;font-weight:500">{sub}</p><div style="margin-top:26px;display:flex;gap:14px;align-items:center">{btn()}'
-                               '<span style="font-size:14px;font-weight:500">ou comente DIAGNÓSTICO</span></div></div>' + logo_lima())
+                               '<span style="font-size:14px;font-weight:500">link na bio</span></div></div>' + logo_lima())
 
 
 # ---- stories em fluxo: bloco centralizado entre as zonas seguras (topo 120, base 230)
@@ -109,7 +109,7 @@ passo(3, f"Verifica {k('antes de publicar.')}", ui(f'<div style="display:flex;ju
       f'<div style="margin-top:14px;display:flex;gap:8px;align-items:center;font-size:15px;color:#406500;font-weight:600">{ic("check", 16)} Versão 2 segue valendo até a aprovação</div>'))
 passo(4, f"Usa o mesmo número {k('em todo lugar.')}", col(['<div style="display:flex;gap:10px;flex-wrap:wrap">' + "".join(f'<span class="chip">{t}</span>' for t in ("Painel", "Alerta", "Resumo diário", "Agentes de IA")) + '</div>', AIROW], 18),
       "Pergunte na plataforma ou na IA que o time já usa. A resposta é a mesma.", "#EAF5DD")
-page(C+"-6", "fe", CTA_FEED("Você só acessa. A gente constrói o resto.", "Métricas oficiais, definidas com o seu time, prontas em até 14 dias."))
+page(C+"-6", "fe", CTA_FEED("Você só acessa. A gente constrói o resto.", "Em 14 dias, a IA da 4metrics encontra 3 oportunidades de receita na sua empresa. Ou devolvemos o valor."))
 
 # ===== 19/12 · stories · Por trás
 S = "dez19-por-tras"
@@ -156,7 +156,7 @@ p27(2, f"A meta nasce do {k('número oficial.')}", ui('<div style="display:flex;
 p27(3, f"Escolha {k('3 métricas')} que mandam.", col([chip("Receita líquida", "#92C549"), chip("Margem bruta", "#5B8DEF"), chip("CAC por canal", "#E8A33D")], 14), "Poucas, com regra clara. O resto explica essas três.", "#EAF5DD")
 p27(4, f"Acompanhe {k('todo dia,')} não no fechamento.", READING)
 p27(5, f"Deixe a IA avisar quando {k('sair da rota.')}", notif("Receita de janeiro 8% abaixo da meta", "O Sul puxou a queda. Veja o próximo passo.", w=420), "No WhatsApp, no e-mail ou na IA que o time já usa.", "#EAF5DD")
-page(C+"-6", "fe", CTA_FEED("Comece 2027 com a base pronta.", "Primeiro insight em até 14 dias. Sem montar time de dados."))
+page(C+"-6", "fe", CTA_FEED("Comece 2027 com a base pronta.", "Em 14 dias, a IA da 4metrics encontra 3 oportunidades de receita na sua empresa. Ou devolvemos o valor."))
 
 # ===== 28/12 · post · quando o time confia no número (C)
 page("dez28-confia", "fe", photo("2182981", "center 30%") +

@@ -48,7 +48,7 @@ frame(A+"-04", "fe", "light", f'''{title("A 4metrics leva a sua empresa do 1 ao 
 {items(["Fundação: CRM, ERP, mídias e planilhas em uma base", "Inteligência: a IA lê os números oficiais todo dia", "Agentes: resposta, alerta e próximo passo na rotina"])}
 {metric("Primeiro insight", "Até 14 dias", feat=True)}</div>''', None, glow=False)
 frame(A+"-05", "fe", "dark", f'''<div class="mid" style="gap:20px">{title("Em que nível você está?", "nível", "display", "dark")}
-<p class="body muted">Comente o número. Ou comente DIAGNÓSTICO e a gente mostra o caminho até o nível 4.</p>{btn()}</div>''', None)
+<p class="body muted">Comente o número. Ou agende uma conversa e a gente mostra o caminho até o nível 4.</p>{btn("Agende uma conversa")}</div>''', None)
 
 # ---------------- 23/12 · Pergunta da semana 02 · escuro
 P2 = f"2026-12-23-pergunta-02-{V}"
@@ -95,8 +95,8 @@ frame(G+"-04", "fe", "dark", f'''{badge("Como funciona")}
 <div class="mid">{steps([f"<b>{t}</b><br><span class='muted'>{d}</span>" for t, d in stp])}</div>''', None)
 frame(G+"-05", "fe", "dark", f'''<div class="mid" style="gap:22px">
 {title("Quais são as oportunidades e os gargalos da sua receita?", "oportunidades", "display", "dark")}
-<p class="body muted">No diagnóstico gratuito de 30 minutos, a gente mapeia onde o número diverge e quais decisões mais pesam na receita.</p>
-{btn()}<p class="small muted">Ou comente DIAGNÓSTICO.</p></div>''', None)
+<p class="body muted">Em 14 dias, a IA da 4metrics encontra 3 oportunidades de receita na sua empresa. Ou devolvemos o valor.</p>
+{btn("Agende uma conversa")}<p class="small muted">Link na bio.</p></div>''', None)
 
 # ---------------- 24/12 · Natal · claro
 N = f"2026-12-24-natal-{V}"

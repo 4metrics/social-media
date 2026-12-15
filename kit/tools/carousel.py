@@ -142,22 +142,22 @@ s6 = ben(6, "04", 'Sem montar um <span class="hl">time de dados</span>',
 s7 = slide(7, f'''<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;position:relative">
 <div>{SYM(120,dots=NAVY,accent=LIME)}</div>
 <h1>Quer ver isso com <span class="hl">os seus dados?</span></h1>
-<p class="lead">No diagnóstico, a gente mostra onde estão os gargalos do seu funil e quanto eles custam.</p>
-<div><span class="btn">Agendar diagnóstico</span></div>
-<p style="margin:0;font-size:28px">Comente <b>DIAGNÓSTICO</b> ou chame no direct.</p></div>''',
+<p class="lead">Em 14 dias, a IA da 4metrics encontra 3 oportunidades de receita na sua empresa. Ou devolvemos o valor.</p>
+<div><span class="btn">Agende uma conversa</span></div>
+<p style="margin:0;font-size:28px">Link na bio.</p></div>''',
 glow(500, -300, 900) + glow(-300, 900, 700))
 
 html = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{s1}{s2}{s3}{s4}{s5}{s6}{s7}</body></html>"
-os.makedirs("/home/claude/out/carrossel", exist_ok=True)
-open("/home/claude/out/carrossel/carrossel.html", "w").write(html)
+os.makedirs("/home/claude/out/carrossel-cta", exist_ok=True)
+open("/home/claude/out/carrossel-cta/carrossel.html", "w").write(html)
 
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     pg = b.new_page(viewport={"width": 1080, "height": 1350})
-    pg.goto("file:///home/claude/out/carrossel/carrossel.html")
+    pg.goto("file:///home/claude/out/carrossel-cta/carrossel.html")
     pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(800)
     for i in range(1, N + 1):
-        pg.locator(f"#s{i}").screenshot(path=f"/home/claude/out/carrossel/2026-11-24-beneficios-v2-{i:02d}.png")
+        pg.locator(f"#s{i}").screenshot(path=f"/home/claude/out/carrossel-cta/2026-11-24-beneficios-v2-{i:02d}.png")
     b.close()
 print("ok")

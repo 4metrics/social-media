@@ -118,7 +118,7 @@ def frame(name, kind, theme, body, badge=None, glow=True, photo=None, foot=True)
     FR.append((name, kind, f'<section class="f {kind} {theme}" id="x{len(FR)}" style="{css_vars(t)};{extra}">{g}{b}{body}{lg}</section>'))
 
 # ---------- componentes
-def btn(t="Agendar diagnóstico"): return f'<span class="btn">{t} {ico("arrow-right",18)}</span>'
+def btn(t="Agende uma conversa"): return f'<span class="btn">{t} {ico("arrow-right",18)}</span>'
 def badge(t): return f'<span class="badge">{t}</span>'
 def delta(v, base, up=True): return f'<span class="delta {"up" if up else "down"}">{"▲" if up else "▼"} {v} <span class="base">{base}</span></span>'
 def metric(label, value, d=None, hero=True, feat=False, extra=""):
