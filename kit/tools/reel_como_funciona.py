@@ -137,10 +137,10 @@ for i, f in enumerate(logos):
     x, y = CX + 200 * math.cos(ang), CY + 160 * math.sin(ang)
     inner = ('<span style="font-size:10px;font-weight:700;color:#05131C">Sankhya</span>' if f == "TXT:Sankhya" else f'<img src="file://{f}">') if f else "+50"
     lg += (f'<div class="pos" style="left:{x:.0f}px;top:{y:.0f}px;transform:translate(-50%,-50%)">'
-           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{2.7 + i * 1.12:.2f}s,13.6s">{inner}</div></div>')
+           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{2.7 + i * 1.05:.2f}s,12.8s">{inner}</div></div>')
 S.append(("light", f'''{top("Seus sistemas, conectados.", "conectados.")}
-<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:14.0s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
-{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 11.9)}{end(14.4)}''', None))
+<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:13.2s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
+{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 11.1)}{end(13.6)}''', None))
 
 # 3 · Centro
 S.append(("light", f'''{top("A 4metrics transforma tudo em métricas oficiais.", "métricas oficiais.")}
@@ -176,8 +176,8 @@ S.append(("light", f'''{top("Tudo no mesmo número oficial.", "número oficial."
 S.append(("lima", f'''<div class="top" style="top:330px;gap:22px;align-items:flex-start">{AN(title("Agende uma conversa.", "", "display", "lima"), 0.5)}{AN('<p class="h2" style="color:#1F3A12">Link na bio.</p>', 1.0)}</div>{end(1.8)}''', None))
 
 import reelkit, re, subprocess
-NARR = "/home/claude/out/reels-como-funciona/narr2.mp3"  # narração inteira regravada mais devagar (speed 0.88)
-SEG = [(0.03, 5.68), (7.23, 20.92), (22.79, 26.73), (28.45, 32.57), (34.33, 37.99), (39.68, 41.55), (43.16, 51.03), (53.00, 59.34), (61.13, 63.79)]
+NARR = "/home/claude/out/reels-como-funciona/narr3.mp3"  # narração regravada (speed 0.94, "fóur métrikis")
+SEG = [(0.03, 5.14), (6.75, 19.63), (21.25, 24.67), (26.49, 30.10), (31.76, 34.83), (36.43, 38.40), (39.52, 44.12), (45.85, 51.17), (52.76, 54.99)]
 LEAD = 0.3
 # tela 2 regravada (owner 2026-12-15): "SAP" se fala "sapi" e "TOTVS" se fala "tótus"
 # telas 5 e 7 regravadas: "IA" se fala "iá"
