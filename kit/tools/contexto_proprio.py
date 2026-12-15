@@ -6,6 +6,7 @@ exec(open("/home/claude/social-media/kit/tools/capas_v4.py").read().split("def f
 LU = json.load(open("/home/claude/social-media/kit/tools/lucide_extra.json"))
 def lu(n, c, s=22): return f'<svg viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{LU[n]}</svg>'
 D.CSS += """
+.rad .q{position:absolute;display:flex;gap:6px;align-items:flex-start;background:#fff;border:1px solid #92C549;border-radius:12px 12px 12px 2px;padding:6px 10px;font-family:Inter,sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C;box-shadow:0 8px 20px rgba(5,19,28,.10)}.rad .q svg{flex-shrink:0;margin-top:1px}
 .rad{position:absolute;left:0;right:0;top:206px;height:452px}
 .rad .ch{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #D5E6C0;border-radius:6px;padding:3px 8px;font-family:'Inter',sans-serif;font-size:11px;line-height:15px;font-weight:600;color:#05131C;white-space:nowrap}
 .rad .nd{position:absolute;transform:translate(-50%,-26px);display:flex;flex-direction:column;align-items:center;gap:5px;width:150px}
@@ -23,9 +24,9 @@ D.CSS += """
 def radial(th):
     W, H, cx, cy = 540, 452, 270, 206
     a1, b1, a2, b2 = 148, 96, 206, 164
-    ctx = ["Métricas oficiais", "Regras do negócio", "Metas", "Permissões", "Fontes conectadas", "Aprendizados"]
-    feats = [("layout-dashboard", "Painéis oficiais"), ("trending-up", "Gargalos e<br>oportunidades"), ("list-checks", "Próximos passos"),
-             ("bot", "Na sua IA, via MCP"), ("bell-ring", "Envios e alertas"), ("sparkles", "Pergunte")]
+    ctx = ["Contexto do negócio", "Regras do negócio", "Metas", "Permissões", "Fontes conectadas", "Aprendizados"]
+    feats = [("sparkles", "Pergunte"), ("trending-up", "Gargalos e<br>oportunidades"), ("list-checks", "Próximos passos"),
+             ("bot", "Na sua IA, via MCP"), ("bell-ring", "Envios e alertas"), ("layout-dashboard", "Painéis oficiais")]
     p = lambda a, b, k, off: (cx + a * math.cos(2 * math.pi * k / 6 + off), cy + b * math.sin(2 * math.pi * k / 6 + off))
     pc = [p(a1, b1, k, -math.pi / 2 + math.pi / 6) for k in range(6)]
     pn = [p(a2, b2, k, -math.pi / 2) for k in range(6)]
@@ -40,31 +41,32 @@ def radial(th):
     for a, b in pc:
         svg += f'<line x1="{cx}" y1="{cy}" x2="{a:.1f}" y2="{b:.1f}" stroke="{ln}" stroke-opacity=".55" stroke-width="1.2"/><circle cx="{a:.1f}" cy="{b:.1f}" r="3" fill="{ln}"/>'
     # caminho em destaque: Gargalos e oportunidades -> Próximos passos -> Na sua IA (owner 2026-12-15)
-    e = lambda deg: (cx + a2 * math.cos(math.radians(deg)), cy + b2 * math.sin(math.radians(deg)))
-    svg += f'<defs><marker id="ah{th}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{ln}"/></marker></defs>'
-    for d0, d1 in ((-30 + 14, 30 - 14), (30 + 14, 90 - 13)):
-        (x0, y0), (x1, y1) = e(d0), e(d1)
-        svg += f'<path d="M{x0:.1f} {y0:.1f} A{a2} {b2} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" stroke="{ln}" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#ah{th})"/>'
+    for k in (0, 1, 2):
+        (x0, y0), (x1, y1) = pn[k], pn[k + 1]
+        svg += f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{ln}" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>'
     svg += "</svg>"
     sym = "4metrics-simbolo.svg"
-    html = svg + f'<div class="core" style="left:{cx}px;top:{cy}px"><img src="file://{D.LOGOS}/{sym}" style="height:22px">Contexto do<br>negócio</div>'
+    html = svg + f'<div class="core" style="left:{cx}px;top:{cy}px"><img src="file://{D.LOGOS}/{sym}" style="height:22px">Métricas<br>oficiais</div>'
     html += "".join(f'<span class="ch" style="left:{x:.0f}px;top:{y:.0f}px">{t}</span>' for t, (x, y) in zip(ctx, pc))
     dark = th == "dark"
     for k, ((ic, name), (x, y)) in enumerate(zip(feats, pn)):
-        filled = k in (1, 2, 3)
+        filled = k in (0, 1, 2, 3)
         col = "#05131C" if filled else "#406500"
         mini = ""
         if ic == "bot":
             logos = "".join(f'<img src="file://{AIL}/{a}.svg">' for a in ["claude", "openai", "gemini", "copilot"])
-            ray = ('<svg class="rays" width="370" height="26"><path d="M185 0 L52 26 M185 0 L260 26" stroke="#92C549" stroke-width="2" stroke-dasharray="5 4" fill="none"/></svg>')
+            ray = ('<svg class="rays" width="370" height="26"><path d="M185 0 L52 26 M185 0 L260 26" stroke="#92C549" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round" fill="none"/></svg>')
             mini = ray + (f'<span class="acts"><span class="act" style="width:104px">{lu("users", "#406500", 14)}Seu time age</span>'
                     f'<span class="act" style="width:220px">{lu("bot", "#406500", 14)}Seus agentes executam<span class="mini">{logos}</span></span></span>')
         html += f'<div class="nd{" ia" if ic == "bot" else ""}" style="left:{x:.0f}px;top:{y:.0f}px"><span class="b {"n" if filled else "w"}">{lu(ic, col)}</span><p>{name}</p>{mini}</div>'
+    x0, y0 = pn[0]
+    html += (f'<div class="q" style="left:{x0 + 40:.0f}px;top:{y0 - 40:.0f}px">{lu("sparkles", "#406500", 13)}'
+             '<span>Onde a receita trava?<br>E onde pode crescer?</span></div>')
     return f'<div class="rad">{html}</div>'
 
 def post(name, th):
     frame(name, "fe", th, f'''{top("Contexto", th)}
-<div style="margin-top:22px">{title("Todos têm a mesma IA.<br>O contexto é seu.", "O contexto é seu.", "h1", th)}</div>
+<div style="margin-top:22px">{title("Menos dashboard.<br>Mais respostas.", "Mais respostas.", "h1", th)}</div>
 {radial(th)}''', foot=False)
 
 post("1215-contexto-proprio-light", "light")
