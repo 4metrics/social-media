@@ -136,10 +136,10 @@ for i, f in enumerate(logos):
     x, y = CX + 190 * math.cos(ang), CY + 150 * math.sin(ang)
     inner = f'<img src="file://{f}">' if f else "+50"
     lg += (f'<div class="pos" style="left:{x:.0f}px;top:{y:.0f}px;transform:translate(-50%,-50%)">'
-           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{2.3 + i * 0.8:.2f}s,10.0s">{inner}</div></div>')
+           f'<div class="lgr cv" style="--dx:{CX - x:.0f}px;--dy:{CY - y:.0f}px;animation-delay:{1.6 + i * 0.6:.2f}s,6.8s">{inner}</div></div>')
 S.append(("light", f'''{top("Seus sistemas, conectados.", "conectados.")}
-<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:10.4s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
-{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 8.4)}{end(11.0)}''', None))
+<div class="dia">{lg}<div class="pos" style="left:{CX}px;top:{CY}px;transform:translate(-50%,-50%)"><div class="pp" style="animation-delay:7.2s"><div class="core"><img src="file://{D.LOGOS}/4metrics-simbolo.svg" style="height:22px">Métricas<br>oficiais</div></div></div></div>
+{below('<p class="body" style="text-align:center;color:#4F5B63">E mais de 50 fontes de dados.</p>', 5.8)}{end(7.6)}''', None))
 
 # 3 · Centro
 S.append(("light", f'''{top("A 4metrics transforma tudo em métricas oficiais.", "métricas oficiais.")}
@@ -176,8 +176,12 @@ S.append(("lima", f'''<div class="top" style="top:330px;gap:22px;align-items:fle
 
 import reelkit, re, subprocess
 NARR = "/home/claude/out/reels-como-funciona/narr.mp3"
-SEG = [(0.03, 4.40), (5.89, 17.25), (18.72, 22.67), (24.13, 27.21), (28.78, 31.07), (32.65, 34.18), (35.71, 40.86), (42.46, 48.33), (49.83, 52.60)]
+SEG = [(0.03, 4.40), (0.03, 7.45), (18.72, 22.67), (24.13, 27.21), (0.03, 2.22), (32.65, 34.18), (3.93, 8.05), (42.46, 48.33), (49.83, 52.60)]
 LEAD = 0.3
+# tela 2 regravada (owner 2026-12-15): "SAP" se fala "sapi" e "TOTVS" se fala "tótus"
+# telas 5 e 7 regravadas: "IA" se fala "iá"
+IA = "/home/claude/out/reels-como-funciona/narr-ia.mp3"
+SRC = {1: "/home/claude/out/reels-como-funciona/narr-s2.mp3", 4: IA, 6: IA}
 
 def anim_of(h):
     v = [float(x) for x in re.findall(r'data-d="([\d.]+)"', h)] + [float(x) for x in re.findall(r'data-end="([\d.]+)"', h)]
@@ -200,7 +204,8 @@ reelkit.visible_words = lambda h: int(round(next(_it) * 3 * 1000)) / 1000 * 1  #
 def build_narr(out):
     ins, fl = [], []
     for k, (a, b) in enumerate(SEG):
-        ins += ["-ss", f"{max(a - 0.05, 0):.2f}", "-to", f"{b + 0.15:.2f}", "-i", NARR]
+        src = SRC.get(k, NARR)
+        ins += ["-ss", f"{max(a - 0.05, 0):.2f}", "-to", f"{b + 0.15:.2f}", "-i", src]
         d = int((STARTS[k] + LEAD) * 1000)
         fl.append(f"[{k}:a]aresample=48000,adelay={d}|{d}[n{k}]")
     fl.append("".join(f"[n{k}]" for k in range(len(SEG))) + f"amix=inputs={len(SEG)}:normalize=0[a]")
