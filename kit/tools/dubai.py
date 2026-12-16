@@ -43,4 +43,8 @@ frame("dubai-ai-festival-v1-04", "fe", "photo", f'''{title("O agente é tão bom
 frame("dubai-ai-festival-v1-05", "fe", "dark", f'''<div class="mid">{title("A sua empresa está pronta para os agentes de IA?", "agentes de IA?", "display", "dark")}
 <p class="body muted">A 4metrics conecta, modela e governa os seus dados, com regras e métricas oficiais, para o seu time agir e os seus agentes de IA executarem.</p>{btn()}</div>
 <span class="small muted" style="position:absolute;right:32px;bottom:34px">Link na bio</span>''', badge="Diagnóstico 4metrics")
+# 5 · CTA LinkedIn
+frame("dubai-ai-festival-v1-05-li", "fe", "dark", f'''<div class="mid">{title("A sua empresa está pronta para os agentes de IA?", "agentes de IA?", "display", "dark")}
+<p class="body muted">A 4metrics conecta, modela e governa os seus dados, com regras e métricas oficiais, para o seu time agir e os seus agentes de IA executarem.</p>{btn()}</div>
+<span class="small muted" style="position:absolute;right:32px;bottom:34px">4metrics.com.br/agendar</span>''', badge="Diagnóstico 4metrics")
 print(D.render(OUT, "dubai.html"))
