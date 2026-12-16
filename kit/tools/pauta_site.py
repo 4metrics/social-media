@@ -24,7 +24,7 @@ CSS = ff + f"""*{{box-sizing:border-box}} body{{margin:0;background:#777}}
 .f{{position:relative;overflow:hidden;font-family:'Inter';display:flex;flex-direction:column;margin-bottom:20px}}
 .fe{{width:1080px;height:1350px;padding:72px 72px 150px;gap:30px}}
 .st{{width:1080px;height:1920px;padding:250px 84px 260px;gap:40px}}
-h1,h2,.pj{{margin:0;font-family:'Plus Jakarta Sans';font-weight:550;letter-spacing:-0.04em;word-spacing:0.04em}}
+h1,h2,.pj{{margin:0;font-family:'Plus Jakarta Sans';font-weight:600;letter-spacing:-0.04em;word-spacing:0.04em}}
 p{{margin:0}}
 .fe h1{{font-size:76px;line-height:81px}} .st h1{{font-size:94px;line-height:99px}}
 .fe .lead{{font-size:32px;line-height:44px}} .st .lead{{font-size:42px;line-height:58px}}

@@ -31,7 +31,7 @@ def slide(i, n, s, fundo="claro"):
 def render(slides, out_prefix, fundos=None):
     from playwright.sync_api import sync_playwright
     n = len(slides); fundos = fundos or ["claro"] * n
-    html = f"<html><head><meta charset='utf-8'><style>{CSS} b{{font-weight:800}} @font-face{{font-family:'Plus Jakarta Sans';src:url('file:///home/claude/fonts/vf/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 800}} .d{{font-weight:550 !important;letter-spacing:-0.04em;word-spacing:0.04em}}</style></head><body style='margin:0'>" + "".join(
+    html = f"<html><head><meta charset='utf-8'><style>{CSS} b{{font-weight:800}} @font-face{{font-family:'Plus Jakarta Sans';src:url('file:///home/claude/fonts/vf/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 800}} .d{{font-weight:600 !important;letter-spacing:-0.04em;word-spacing:0.04em}}</style></head><body style='margin:0'>" + "".join(
         slide(i, n, s, fundos[i]) for i, s in enumerate(slides)) + "</body></html>"
     open(out_prefix + ".html", "w").write(html)
     with sync_playwright() as pw:

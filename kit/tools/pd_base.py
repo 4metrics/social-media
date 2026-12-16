@@ -24,7 +24,7 @@ CSS = ff + """
 *{box-sizing:border-box;margin:0} body{background:#777}
 .p{position:relative;overflow:hidden;font-family:Inter;margin-bottom:12px;-webkit-font-smoothing:antialiased;color:#05131C}
 .fe{width:540px;height:675px} .st{width:540px;height:960px}
-.j{font-family:Jakarta;letter-spacing:-0.04em !important;word-spacing:0.04em;font-weight:550 !important}
+.j{font-family:Jakarta;letter-spacing:-0.04em !important;word-spacing:0.04em;font-weight:600 !important}
 .dotsl{position:absolute;inset:0;background-image:radial-gradient(rgba(5,19,28,.07) 1px,transparent 1.2px);background-size:20px 20px}
 .logo{position:absolute;left:36px;bottom:30px;height:20px}
 .st .logo{bottom:150px}

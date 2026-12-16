@@ -21,7 +21,7 @@ CSS = ff + f"""
 .top{{position:relative;display:flex;justify-content:space-between;align-items:center}}
 .pill{{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:{BSUB};color:{GTXT};border:1px solid rgba(146,197,73,0.6);font-size:20px;font-weight:600}}
 .cnt{{font-size:20px;color:{MUT};font-variant-numeric:tabular-nums}}
-h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:550;letter-spacing:-0.04em;word-spacing:0.04em}}
+h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;letter-spacing:-0.04em;word-spacing:0.04em}}
 h1{{font-size:79px;line-height:84px}} h2{{font-size:70px;line-height:77px}}
 .hl{{color:{GTXT}}} .num{{font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:700;color:{GTXT}}}
 p.lead{{position:relative;margin:0;font-size:36px;line-height:50px;color:{MUT}}}
