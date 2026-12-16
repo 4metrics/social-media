@@ -180,3 +180,8 @@ CSS += """
 .f.dark>.badge,.f.photo>.badge{background:#fff;color:#05131C}
 .f.dark>.badge::before,.f.photo>.badge::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='19' cy='19' r='7' fill='%2305131C'/%3E%3Ccircle cx='19' cy='45' r='7' fill='%2305131C'/%3E%3Ccircle cx='45' cy='45' r='7' fill='%2305131C'/%3E%3Ccircle cx='45' cy='19' r='9' fill='%2392C549'/%3E%3C/svg%3E") center/contain no-repeat}
 """
+
+CSS += """
+/* owner 2026-12-16: destaque sem marca-texto; a palavra-chave fica em texto verde */
+.mark{background:none !important;color:var(--strong) !important;padding:0 !important;border-radius:0 !important}
+"""
