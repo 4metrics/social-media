@@ -19,11 +19,12 @@ I = {
  "hash": '<path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/>',
 }
 def ic(n, s=18): return f'<svg viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none">{I[n]}</svg>'
+ff += "@font-face{font-family:'Jakarta';src:url('file:///home/claude/fonts/vf/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}"  # owner 2026-12-16: peso 550
 CSS = ff + """
 *{box-sizing:border-box;margin:0} body{background:#777}
 .p{position:relative;overflow:hidden;font-family:Inter;margin-bottom:12px;-webkit-font-smoothing:antialiased;color:#05131C}
 .fe{width:540px;height:675px} .st{width:540px;height:960px}
-.j{font-family:Jakarta;letter-spacing:-0.04em !important;word-spacing:0.04em;font-weight:500 !important}
+.j{font-family:Jakarta;letter-spacing:-0.04em !important;word-spacing:0.04em;font-weight:550 !important}
 .dotsl{position:absolute;inset:0;background-image:radial-gradient(rgba(5,19,28,.07) 1px,transparent 1.2px);background-size:20px 20px}
 .logo{position:absolute;left:36px;bottom:30px;height:20px}
 .st .logo{bottom:150px}

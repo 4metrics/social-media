@@ -10,6 +10,7 @@ ff = ""
 for fam, pkg, pre in [("Inter", "fontsource-inter-5.3.0", "inter"), ("Plus Jakarta Sans", "fontsource-plus-jakarta-sans-5.3.0", "plus-jakarta-sans")]:
     for w in (400, 500, 600, 700):
         ff += f"@font-face{{font-family:'{fam}';src:url('file://{FS}/{pkg}/package/files/{pre}-latin-{w}-normal.woff2') format('woff2');font-weight:{w}}}"
+ff += "@font-face{font-family:'Plus Jakarta Sans';src:url('file:///home/claude/fonts/vf/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}"  # owner 2026-12-16: fonte variável para o peso 550 dos títulos
 
 # tokens.json do DS (claro / escuro) + fundos de feed do MIV (névoa, lima)
 THEMES = {
@@ -36,15 +37,15 @@ CSS = ff + """
 .st{justify-content:center} .st .mid{flex:none} .st>.badge{position:absolute;top:120px;left:32px}
 .glow{position:absolute;width:420px;height:420px;right:-200px;bottom:-220px;border-radius:999px;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
 /* owner 2026-12-15: títulos como o site (peso 600, letras mais juntas); a palavra-chave segue verde */
-.display{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:52px;line-height:55px;font-weight:500;letter-spacing:-0.04em;word-spacing:0.04em}
-.h1{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;line-height:37px;font-weight:500;letter-spacing:-0.04em;word-spacing:0.04em}
+.display{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:52px;line-height:55px;font-weight:550;letter-spacing:-0.04em;word-spacing:0.04em}
+.h1{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;line-height:37px;font-weight:550;letter-spacing:-0.04em;word-spacing:0.04em}
 .h2{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-0.02em}
 .h3{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;line-height:26px;font-weight:600}
 .body{margin:0;font-size:16px;line-height:24px}
 .small{margin:0;font-size:14px;line-height:20px}
 .label{font-size:13px;line-height:18px;font-weight:500;color:var(--muted)}
 .muted{color:var(--muted)}
-.mxl{font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;line-height:40px;font-weight:500;letter-spacing:-0.04em}
+.mxl{font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;line-height:40px;font-weight:550;letter-spacing:-0.04em}
 .metric{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;line-height:32px;font-weight:700}
 .mark{background:var(--brand);color:var(--onbrand);padding:0 6px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .strong{color:var(--strong)}

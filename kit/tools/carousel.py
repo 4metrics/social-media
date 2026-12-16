@@ -7,6 +7,7 @@ ff = ""
 for fam, pkg, pre in [("Inter", "fontsource-inter-5.3.0", "inter"), ("Plus Jakarta Sans", "fontsource-plus-jakarta-sans-5.3.0", "plus-jakarta-sans")]:
     for w in (400, 500, 600, 700):
         ff += f"@font-face{{font-family:'{fam}';src:url('file://{FS}/{pkg}/package/files/{pre}-latin-{w}-normal.woff2') format('woff2');font-weight:{w}}}"
+ff += "@font-face{font-family:'Plus Jakarta Sans';src:url('file:///home/claude/fonts/vf/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}"  # owner 2026-12-16: fonte variável para o peso 550 dos títulos
 
 NAVY, LIME, GTXT, MUT, BOR, SUB, BSUB, RED = "#05131C", "#92C549", "#406500", "#4F5B63", "#E1E7E4", "#F4F7F5", "#EAF5DD", "#D92D20"
 N = 7
@@ -20,7 +21,7 @@ CSS = ff + f"""
 .top{{position:relative;display:flex;justify-content:space-between;align-items:center}}
 .pill{{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:{BSUB};color:{GTXT};border:1px solid rgba(146,197,73,0.6);font-size:20px;font-weight:600}}
 .cnt{{font-size:20px;color:{MUT};font-variant-numeric:tabular-nums}}
-h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;letter-spacing:-0.04em;word-spacing:0.04em}}
+h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:550;letter-spacing:-0.04em;word-spacing:0.04em}}
 h1{{font-size:79px;line-height:84px}} h2{{font-size:70px;line-height:77px}}
 .hl{{color:{GTXT}}} .num{{font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:700;color:{GTXT}}}
 p.lead{{position:relative;margin:0;font-size:36px;line-height:50px;color:{MUT}}}

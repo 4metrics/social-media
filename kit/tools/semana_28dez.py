@@ -8,6 +8,7 @@ ff = ""
 for fam, pkg, pre in [("Inter", "fontsource-inter-5.3.0", "inter"), ("Plus Jakarta Sans", "fontsource-plus-jakarta-sans-5.3.0", "plus-jakarta-sans")]:
     for w in (400, 500, 600, 700):
         ff += f"@font-face{{font-family:'{fam}';src:url('file://{FS}/{pkg}/package/files/{pre}-latin-{w}-normal.woff2') format('woff2');font-weight:{w}}}"
+ff += "@font-face{font-family:'Plus Jakarta Sans';src:url('file:///home/claude/fonts/vf/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}"  # owner 2026-12-16: fonte variável para o peso 550 dos títulos
 
 NAVY, LIME, GTXT, CARD, BORD, NEV = "#05131C", "#92C549", "#406500", "#14232C", "#2B3640", "#EAF5DD"
 MUTD, MUTL, RED = "#9AA7B0", "#4F5B63", "#F97066"
@@ -20,7 +21,7 @@ CSS = ff + f"""*{{box-sizing:border-box}} body{{margin:0;background:#888}}
 .dk{{background-color:{NAVY};background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);color:#fff}}
 .lt{{background-color:#fff;background-image:radial-gradient(rgba(5,19,28,.07) 1px,transparent 1.2px);color:{NAVY}}}
 .nv{{background-color:{NEV};background-image:radial-gradient(rgba(5,19,28,.07) 1px,transparent 1.2px);color:{NAVY}}}
-h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;letter-spacing:-0.04em;word-spacing:0.04em}}
+h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:550;letter-spacing:-0.04em;word-spacing:0.04em}}
 h1{{font-size:79px;line-height:84px}} h2{{font-size:68px;line-height:75px}}
 .dk .hl{{color:{LIME}}} .lt .hl,.nv .hl{{color:{GTXT}}}
 p.lead{{position:relative;margin:0;font-size:34px;line-height:48px}}
