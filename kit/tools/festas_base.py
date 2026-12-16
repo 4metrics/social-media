@@ -20,8 +20,8 @@ CSS = ff + f"""*{{box-sizing:border-box}} body{{margin:0;background:#888}}
 .dk{{background-color:{NAVY};background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);color:#fff}}
 .lt{{background-color:#fff;background-image:radial-gradient(rgba(5,19,28,.07) 1px,transparent 1.2px);color:{NAVY}}}
 .nv{{background-color:{NEV};background-image:radial-gradient(rgba(5,19,28,.07) 1px,transparent 1.2px);color:{NAVY}}}
-h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:-0.03em}}
-h1{{font-size:88px;line-height:94px}} h2{{font-size:76px;line-height:84px}}
+h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;letter-spacing:-0.04em;word-spacing:0.04em}}
+h1{{font-size:79px;line-height:84px}} h2{{font-size:68px;line-height:75px}}
 .dk .hl{{color:{LIME}}} .lt .hl,.nv .hl{{color:{GTXT}}}
 p.lead{{position:relative;margin:0;font-size:34px;line-height:48px}}
 .dk p.lead{{color:{MUTD}}} .lt p.lead{{color:{MUTL}}} .nv p.lead{{color:#3D4A3F}}

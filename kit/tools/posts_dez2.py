@@ -1,7 +1,7 @@
 # 4metrics · posts novos de dezembro (18 a 31/12), no Design System à risca
 # claro principal, escuro para variar; uma marca por peça (só o nome no canto); um display por peça
 import sys
-sys.path.insert(0, "/home/claude/tools")
+sys.path.insert(0, "/home/claude/social-media/kit/tools")
 from ds4m import *
 import ds4m
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/out/posts-dez2"

@@ -1,5 +1,5 @@
 import sys, os
-sys.path.insert(0, "/home/claude/tools")
+sys.path.insert(0, "/home/claude/social-media/kit/tools")
 from page import SYM, WORD
 
 FS = "/home/claude/fonts/fs"
@@ -20,8 +20,8 @@ CSS = ff + f"""
 .top{{position:relative;display:flex;justify-content:space-between;align-items:center}}
 .pill{{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:{BSUB};color:{GTXT};border:1px solid rgba(146,197,73,0.6);font-size:20px;font-weight:600}}
 .cnt{{font-size:20px;color:{MUT};font-variant-numeric:tabular-nums}}
-h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:-0.03em}}
-h1{{font-size:88px;line-height:94px}} h2{{font-size:78px;line-height:86px}}
+h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;letter-spacing:-0.04em;word-spacing:0.04em}}
+h1{{font-size:79px;line-height:84px}} h2{{font-size:70px;line-height:77px}}
 .hl{{color:{GTXT}}} .num{{font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:700;color:{GTXT}}}
 p.lead{{position:relative;margin:0;font-size:36px;line-height:50px;color:{MUT}}}
 .card{{position:relative;background:#fff;border:1px solid {BOR};border-radius:28px;box-shadow:0 1px 2px rgba(5,19,28,0.04),0 12px 32px rgba(5,19,28,0.06)}}
@@ -156,7 +156,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     pg = b.new_page(viewport={"width": 1080, "height": 1350})
     pg.goto("file:///home/claude/out/carrossel-cta/carrossel.html")
-    pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(800)
+    pg.evaluate("document.fonts.ready"); pg.evaluate("document.querySelectorAll('h1[style*=font-size],h2[style*=font-size]').forEach(e=>{e.style.fontSize=(parseFloat(e.style.fontSize)*0.9)+'px'; if(e.style.lineHeight&&e.style.lineHeight.endsWith('px')) e.style.lineHeight=(parseFloat(e.style.lineHeight)*0.9)+'px'})"); pg.wait_for_timeout(800)
     for i in range(1, N + 1):
         pg.locator(f"#s{i}").screenshot(path=f"/home/claude/out/carrossel-cta/2026-11-24-beneficios-v2-{i:02d}.png")
     b.close()

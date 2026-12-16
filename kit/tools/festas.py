@@ -1,5 +1,5 @@
 import sys, math
-sys.path.insert(0, "/home/claude/tools")
+sys.path.insert(0, "/home/claude/social-media/kit/tools")
 from festas_base import *
 
 # ===== Black Friday · claro · 27/11
@@ -69,7 +69,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     pg = b.new_page(viewport={"width": 1080, "height": 1350})
-    pg.goto(f"file://{D}/festas.html"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(900)
+    pg.goto(f"file://{D}/festas.html"); pg.evaluate("document.fonts.ready"); pg.evaluate("document.querySelectorAll('h1[style*=font-size],h2[style*=font-size]').forEach(e=>{e.style.fontSize=(parseFloat(e.style.fontSize)*0.9)+'px'; if(e.style.lineHeight&&e.style.lineHeight.endsWith('px')) e.style.lineHeight=(parseFloat(e.style.lineHeight)*0.9)+'px'})"); pg.wait_for_timeout(900)
     print(pg.evaluate("""()=>[...document.querySelectorAll('section')].map(s=>{const r=s.getBoundingClientRect();
       return s.id+':'+[...s.querySelectorAll('*')].filter(e=>{const q=e.getBoundingClientRect();return q.width&&(q.right>r.right+1||q.bottom>r.bottom+1)&&!e.classList.contains('g')&&e.tagName!='circle'&&e.tagName!='svg'}).length})"""))
     for sid, name in [("bf","2026-11-27-black-friday-v2"),("nat","2026-12-24-natal-v1"),("an","2026-12-31-ano-novo-v2")]:

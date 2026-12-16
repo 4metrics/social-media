@@ -23,7 +23,7 @@ CSS = ff + """
 *{box-sizing:border-box;margin:0} body{background:#777}
 .p{position:relative;overflow:hidden;font-family:Inter;margin-bottom:12px;-webkit-font-smoothing:antialiased;color:#05131C}
 .fe{width:540px;height:675px} .st{width:540px;height:960px}
-.j{font-family:Jakarta;letter-spacing:-0.035em;font-weight:700}
+.j{font-family:Jakarta;letter-spacing:-0.04em !important;word-spacing:0.04em;font-weight:500 !important}
 .dotsl{position:absolute;inset:0;background-image:radial-gradient(rgba(5,19,28,.07) 1px,transparent 1.2px);background-size:20px 20px}
 .logo{position:absolute;left:36px;bottom:30px;height:20px}
 .st .logo{bottom:150px}
@@ -34,10 +34,18 @@ CSS = ff + """
 .tag{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px}
 .lima{background:#92C549;border-radius:20px;padding:22px 24px}
 .btn{display:inline-flex;align-items:center;gap:10px;background:#05131C;color:#fff;border-radius:10px;padding:14px 20px;font-weight:600;font-size:16px}
-.k{background:#92C549;border-radius:8px;padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.k{color:#406500;background:none;padding:0} /* owner 2026-12-16: destaque em verde, sem marca-texto */
 """
 P = []
-def page(name, kind, html): P.append(f'<section class="p {kind}" id="{name}">{html}</section>')
+import re as _re
+def _shrink_j(html):
+    # owner 2026-12-16: títulos (.j) 10% menores, junto com o novo peso
+    def f(m):
+        st = _re.sub(r'font-size:(\d+(?:\.\d+)?)px', lambda n: f"font-size:{round(float(n[1])*0.9)}px", m[2])
+        st = _re.sub(r'line-height:(\d+(?:\.\d+)?)px', lambda n: f"line-height:{round(float(n[1])*0.9)}px", st)
+        return m[1] + st + m[3]
+    return _re.sub(r'(<[^>]*class="j"[^>]*style=")([^"]*)(")', f, html)
+def page(name, kind, html): html = _shrink_j(html); P.append(f'<section class="p {kind}" id="{name}">{html}</section>')
 def photo(pid, pos="center", fade="linear-gradient(180deg,rgba(5,19,28,.05) 0%,rgba(5,19,28,.35) 45%,rgba(5,19,28,.92) 100%)"):
     return f'<div style="position:absolute;inset:0;background:url(file://{PH}/{pid}.jpg) {pos}/cover"></div><div style="position:absolute;inset:0;background:{fade}"></div>'
 def light(bg="#fff", glow=True):
@@ -78,3 +86,6 @@ STEPS3 = '<div style="display:flex;flex-direction:column;gap:10px">' + "".join(f
 def numcard(lbl, val, w=220):
     return f'<div class="glass" style="width:{w}px;padding:12px 16px"><p style="font-size:12.5px;color:#4F5B63">{lbl}</p><p class="j" style="font-size:24px;margin-top:2px">{val}</p></div>'
 
+
+# owner 2026-12-16: em fundo escuro/foto o destaque usa o verde claro
+K_JS = "document.querySelectorAll('.k').forEach(e=>{const c=getComputedStyle(e.parentElement).color.match(/\\d+/g).map(Number);if((c[0]+c[1]+c[2])/3>140)e.style.color='#92C549'})"

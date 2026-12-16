@@ -1,5 +1,5 @@
 import sys, os
-sys.path.insert(0, "/home/claude/tools")
+sys.path.insert(0, "/home/claude/social-media/kit/tools")
 from page import SYM, WORD
 from PIL import Image
 
@@ -20,8 +20,8 @@ CSS = ff + f"""*{{box-sizing:border-box}} body{{margin:0;background:#888}}
 .dk{{background-color:{NAVY};background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);color:#fff}}
 .lt{{background-color:#fff;background-image:radial-gradient(rgba(5,19,28,.07) 1px,transparent 1.2px);color:{NAVY}}}
 .nv{{background-color:{NEV};background-image:radial-gradient(rgba(5,19,28,.07) 1px,transparent 1.2px);color:{NAVY}}}
-h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:-0.03em}}
-h1{{font-size:88px;line-height:94px}} h2{{font-size:76px;line-height:84px}}
+h1,h2{{position:relative;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;letter-spacing:-0.04em;word-spacing:0.04em}}
+h1{{font-size:79px;line-height:84px}} h2{{font-size:68px;line-height:75px}}
 .dk .hl{{color:{LIME}}} .lt .hl,.nv .hl{{color:{GTXT}}}
 p.lead{{position:relative;margin:0;font-size:34px;line-height:48px}}
 .dk p.lead{{color:{MUTD}}} .lt p.lead{{color:{MUTL}}} .nv p.lead{{color:#3D4A3F}}
@@ -113,7 +113,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     pg = b.new_page(viewport={"width": 1080, "height": 1350})
-    pg.goto(f"file://{D}/ano.html"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(900)
+    pg.goto(f"file://{D}/ano.html"); pg.evaluate("document.fonts.ready"); pg.evaluate("document.querySelectorAll('h1[style*=font-size],h2[style*=font-size]').forEach(e=>{e.style.fontSize=(parseFloat(e.style.fontSize)*0.9)+'px'; if(e.style.lineHeight&&e.style.lineHeight.endsWith('px')) e.style.lineHeight=(parseFloat(e.style.lineHeight)*0.9)+'px'})"); pg.wait_for_timeout(900)
     for i in range(1, N+1):
         pg.locator(f"#c{i}").screenshot(path=f"{D}/2027-01-04-ano-acabou-v1-{i:02d}.png")
     b.close()

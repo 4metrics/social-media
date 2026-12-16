@@ -34,8 +34,8 @@ D.CSS += """
 .lima-block{background:#92C549;color:#05131C;border-radius:14px;padding:16px 18px}
 .giant2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:150px;line-height:132px;letter-spacing:-0.06em;margin:0;color:#05131C}
 .giant2 .g{color:#92C549}
-.giant2.g70{font-size:72px;line-height:74px}
-.giant2.g92{font-size:96px;line-height:96px;white-space:nowrap}
+.giant2.g70{font-size:65px;line-height:67px}
+.giant2.g92{font-size:86px;line-height:86px;white-space:nowrap}
 .photo .card{background:#FFFFFF;color:#05131C;border-color:#E1E7E4}
 .photo .card .muted,.photo .card .label{color:#4F5B63}
 .photo .card .strong{color:#406500}

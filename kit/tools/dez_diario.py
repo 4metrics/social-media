@@ -209,7 +209,7 @@ open(f"{OUT}/all.html", "w").write(html)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     pg = b.new_page(viewport={"width": 540, "height": 980}, device_scale_factor=2)
-    pg.goto(f"file://{OUT}/all.html"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(1200)
+    pg.goto(f"file://{OUT}/all.html"); pg.evaluate("document.fonts.ready"); pg.evaluate(__import__("pd_base").K_JS); pg.wait_for_timeout(1200)
     for s in pg.query_selector_all("section"):
         s.screenshot(path=f"{OUT}/{s.get_attribute('id')}.png")
     b.close()

@@ -1,5 +1,5 @@
 import sys, os
-sys.path.insert(0, "/home/claude/tools")
+sys.path.insert(0, "/home/claude/social-media/kit/tools")
 from festas_base import ff, SYM, WORD, LIME, NAVY
 D = "/home/claude/out/pauta-site"
 G, MUTL, MUTD, NEV, RED, AMB = "#406500", "#4F5B63", "#9AA7B0", "#EAF5DD", "#D92D20", "#B54708"
@@ -24,9 +24,9 @@ CSS = ff + f"""*{{box-sizing:border-box}} body{{margin:0;background:#777}}
 .f{{position:relative;overflow:hidden;font-family:'Inter';display:flex;flex-direction:column;margin-bottom:20px}}
 .fe{{width:1080px;height:1350px;padding:72px 72px 150px;gap:30px}}
 .st{{width:1080px;height:1920px;padding:250px 84px 260px;gap:40px}}
-h1,h2,.pj{{margin:0;font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:-0.033em}}
+h1,h2,.pj{{margin:0;font-family:'Plus Jakarta Sans';font-weight:500;letter-spacing:-0.04em;word-spacing:0.04em}}
 p{{margin:0}}
-.fe h1{{font-size:84px;line-height:90px}} .st h1{{font-size:104px;line-height:110px}}
+.fe h1{{font-size:76px;line-height:81px}} .st h1{{font-size:94px;line-height:99px}}
 .fe .lead{{font-size:32px;line-height:44px}} .st .lead{{font-size:42px;line-height:58px}}
 .pill{{align-self:flex-start;display:inline-flex;align-items:center;border-radius:999px;font-weight:600}}
 .fe .pill{{height:46px;padding:0 22px;font-size:22px}} .st .pill{{height:60px;padding:0 28px;font-size:28px}}
@@ -231,7 +231,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     pg = b.new_page(viewport={"width":1080,"height":1920})
-    pg.goto(f"file://{D}/all.html"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(1200)
+    pg.goto(f"file://{D}/all.html"); pg.evaluate("document.fonts.ready"); pg.evaluate("document.querySelectorAll('h1[style*=font-size],h2[style*=font-size]').forEach(e=>{e.style.fontSize=(parseFloat(e.style.fontSize)*0.9)+'px'; if(e.style.lineHeight&&e.style.lineHeight.endsWith('px')) e.style.lineHeight=(parseFloat(e.style.lineHeight)*0.9)+'px'})"); pg.wait_for_timeout(1200)
     bad = pg.evaluate("""()=>[...document.querySelectorAll('section')].map(s=>{const r=s.getBoundingClientRect();const ft=s.querySelector('.foot').getBoundingClientRect();
       const n=[...s.children].filter(e=>!e.classList.contains('foot')).flatMap(e=>[e,...e.querySelectorAll('*')]).filter(e=>{const q=e.getBoundingClientRect();return q.width&&(q.right>r.right+1||q.left<r.left-1||q.bottom>ft.top-8)&&!e.closest('[style*="position:absolute"]')}).length;return n})""")
     for (name,kind,_),n in zip(FR,bad):

@@ -7,7 +7,7 @@ OUT = "/home/claude/out/pauta-ds"
 # ============ T10 · 67% · 04/12 · estático névoa
 bars = "".join(f'<div style="display:flex;align-items:center;gap:12px"><span class="label" style="width:36px">{y}</span><div style="flex:1;height:12px;border-radius:999px;background:var(--subtle);border:1px solid var(--border);overflow:hidden"><div style="width:{v}%;height:100%;background:{c}"></div></div><span class="metric" style="width:56px;text-align:right">{v}%</span></div>' for y, v, c in (("2023", 55, "var(--bstrong)"), ("2024", 67, "var(--brand)")))
 frame(f"2026-12-04-confianca-67-{V}", "fe", "nevoa", f'''
-<div style="display:flex;gap:16px;align-items:center"><span class="display" style="font-size:96px;line-height:96px;letter-spacing:-0.04em">67%</span><div style="flex:1">{ph("5716001",120)}</div></div>
+<div style="display:flex;gap:16px;align-items:center"><span class="display" style="font-size:86px;line-height:86px;letter-spacing:-0.04em">67%</span><div style="flex:1">{ph("5716001",120)}</div></div>
 {title("das organizações não confiam totalmente nos dados que usam para decidir.", "não confiam", "h1", "nevoa")}
 <div class="mid"><div class="card" style="display:grid;gap:12px">{bars}<span class="small muted">A desconfiança cresceu em um ano.</span></div></div>
 <p class="label" style="position:absolute;right:32px;bottom:32px;text-align:right;font-size:11px;line-height:15px">Fonte: Precisely e Drexel University,<br>2025 Outlook: Data Integrity Trends and Insights</p>''', "Dados de mercado")
