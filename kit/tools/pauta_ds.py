@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "/home/claude/tools")
+sys.path.insert(0, "/home/claude/social-media/kit/tools")
 from ds4m import *
 V = "v3"
 OUT = "/home/claude/out/pauta-ds"
