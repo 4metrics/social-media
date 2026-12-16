@@ -15,7 +15,7 @@ for fam, pkg, pre in [("Inter", "fontsource-inter-5.3.0", "inter"), ("Plus Jakar
 THEMES = {
  "light": dict(surface="#FFFFFF", subtle="#F4F7F5", raised="#FFFFFF", border="#E1E7E4", bstrong="#7F8D88", ink="#05131C", muted="#4F5B63",
                brand="#92C549", onbrand="#05131C", strong="#406500", bsub="#EAF5DD", crit="#C8372D", critsub="#FBE9E7", warn="#A85F05", warnsub="#FCF0DC",
-               pos="#3E7D12", possub="#EAF5DD", ddown="#B42318", glow="rgba(146,197,73,0.20)", sglow="0 0 0 1px rgba(146,197,73,0.15), 0 0 24px rgba(146,197,73,0.22)", dots="rgba(5,19,28,0.08)", mark="mark"),
+               pos="#3E7D12", possub="#EAF5DD", ddown="#B42318", glow="rgba(146,197,73,0.20)", sglow="0 0 0 1px rgba(146,197,73,0.15), 0 0 24px rgba(146,197,73,0.22)", dots="rgba(5,19,28,0.08)", mark="strong"),
  "dark": dict(surface="#05131C", subtle="#14232C", raised="#14232C", border="#2B3640", bstrong="#66757F", ink="#FFFFFF", muted="#9AA7B0",
               brand="#92C549", onbrand="#05131C", strong="#92C549", bsub="#16301F", crit="#F06A5B", critsub="#3A1E1E", warn="#E8A33D", warnsub="#3A2C14",
               pos="#92C549", possub="#1E3318", ddown="#F97066", glow="rgba(146,197,73,0.24)", sglow="0 0 0 1px rgba(146,197,73,0.12), 0 0 28px rgba(146,197,73,0.16)", dots="rgba(255,255,255,0.08)", mark="strong"),
