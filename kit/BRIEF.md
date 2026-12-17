@@ -13,11 +13,11 @@ Este arquivo é a fonte de verdade da rotina semanal de conteúdo. Leia tudo ant
 ## Design System (fonte principal, pedido do Gabriel em 22/11/2026)
 - Siga o Design System "4metrics" (artifact https://claude.ai/artifact/YVoinCoPgKsu24GwhzVZtL: project/README.md, tokens.json, components/bundle.css) à risca: tokens, formatos, arredondamentos e componentes. Ele prevalece sobre qualquer regra abaixo. O "MIV resumo" de 11/11 (Geist + Geist Mono, preto #0A0A0A, sem brilho) está superado: Gabriel confirmou em 12/12 que vale o DS de 22/11.
 - Ferramenta: kit/tools/ds4m.py (temas light/dark/nevoa/lima/photo com os tokens exatos, componentes .card/.btn/.badge/.mark/.delta, frames .fe 540x675 e .st 540x960 renderizados a 2x). Referência de uso: kit/tools/pauta_ds.py.
-- Raio: 6 (marcador), 8 (botões), 16 (cards), 999 (pílulas). Tipo: display 56/60 (um por peça), h1 36/44, h2 24/32, body 16/24. Uma palavra-chave por título (marcador lima no claro, texto verde no escuro). Glow 1–2 por tela, nunca atrás de texto. Sem label em caixa alta espaçada. Ícones Lucide com traço 1.5. Logo do canto: só o logotipo. Uma marca por peça (sem símbolo extra quando o nome está no canto). Escala do DS: display 56/60 no máximo, sem números gigantes. Queda (▼ −) sempre na cor delta-down, mesmo quando cair é bom. Primeiro a oportunidade de receita, depois o dado que a prova.
+- Raio: 6 (marcador), 8 (botões), 16 (cards), 999 (pílulas). Tipo: display 56/60 (um por peça), h1 36/44, h2 24/32, body 16/24. Título em peso 600 (Plus Jakarta Sans), letras juntas; a 2ª parte ou a palavra-chave em verde só na cor do texto (#406500 no claro, lima no escuro), sem marcador atrás (dez/2026, igual ao site). Glow 1–2 por tela, nunca atrás de texto. Sem label em caixa alta espaçada. Ícones Lucide com traço 1.5. Logo do canto: só o logotipo. Uma marca por peça (sem símbolo extra quando o nome está no canto). Escala do DS: display 56/60 no máximo, sem números gigantes. Queda (▼ −) sempre na cor delta-down, mesmo quando cair é bom. Primeiro a oportunidade de receita, depois o dado que a prova.
 
 ## MIV (obrigatório)
 - Cores: azul-noite #05131C (nunca preto), cards #14232C, bordas #2B3640, verde 4metrics #92C549, verde texto em fundo claro #406500, névoa #EAF5DD.
-- Fontes: Plus Jakarta Sans (títulos 600/700) e Inter (texto). Arquivos em kit/fonts.
+- Fontes: Plus Jakarta Sans (títulos sempre 600; 700 só em número grande) e Inter (texto). Arquivos em kit/fonts.
 - Símbolo "quatro pontos": 3 pontos (navy ou branco) + 1 ponto verde maior no canto superior direito. Pingo do i do logotipo em verde. Sobre fundo lima, o ponto de destaque fica branco.
 - Efeitos: malha de pontos, brilho verde suave, bordas com brilho verde, cantos 8px (botões), 16px+ (cards), pílulas.
 - FUNDOS (Gabriel, 12/12/2026): só claro (branco, o principal) ou escuro (azul-noite), como no Design System. Névoa e lima não são mais fundo de peça: o verde é só destaque (marcador, pílula, botão, card em destaque, brilho). Nunca duas capas seguidas com o mesmo fundo.
@@ -35,7 +35,7 @@ Este arquivo é a fonte de verdade da rotina semanal de conteúdo. Leia tudo ant
 
 ## Séries fixas do feed (Gabriel, 12/12/2026)
 - Ferramenta: kit/tools/series.py (pergunta, por_dentro, como_funciona, dados_mercado). Cada série tem moldura própria e o nome da série na pílula do topo. Exemplos: `python3 kit/tools/series.py /home/claude/out/series`.
-- Pergunta da semana (claro; escuro para variar): pílula numerada "Pergunta da semana · NN", filete, pergunta em display com o marcador na palavra-chave, uma linha de apoio, rodapé com filete, "Resposta na legenda" e o logotipo. A legenda começa pela pergunta e traz a resposta.
+- Pergunta da semana (claro; escuro para variar): pílula numerada "Pergunta da semana · NN", filete, pergunta em display com a palavra-chave em verde (sem marcador), uma linha de apoio, rodapé com filete, "Resposta na legenda" e o logotipo. A legenda começa pela pergunta e traz a resposta.
 - 4metrics por dentro (claro ou escuro): pílula da série, "quem usa · quando" no topo à direita, título h1, tela da plataforma grande e reta (recorte real de plataforma-v2 ou tela redesenhada em HTML), uma legenda curta.
 - Como funciona (escuro): pílula da série, título h1, diagrama ou passos F.I.A., uma linha de leitura embaixo.
 - Dados de mercado (claro): pílula da série, o número em display, a frase em h1 com a palavra-chave, filete verde curto e a fonte sempre na arte e na legenda.
@@ -56,7 +56,7 @@ Também: posicionamento "nova era da IA" e produto (telas reais).
 
 ## Vídeo de demonstração (28/11/2026, texto das 12 cenas aprovado pelo Gabriel)
 - Mostra a plataforma de verdade, funcionalidade por funcionalidade: Home, painéis, Leitura com IA, destaques, análise profunda, Pergunte, métricas oficiais, envios e alertas, IA via MCP, acessos por pessoa, por trás, CTA.
-- Estilo (Gabriel, 28/11/2026: a gravação de tela em moldura de navegador ficou "sem estilo de marketing e fora da MIV"): usar kit/tools/demo_motion.py + motion.py. Cada cena: título palavra por palavra com o marcador lima (estilo B) e o recorte real da plataforma em card reto, grande, com anel verde no ponto que importa; cenas de foto com notificações retas (estilo C); abertura com o logo e CTA lima. Recortes nítidos vêm de kit/tools/close.spec.ts (DPR 2–3).
+- Estilo (Gabriel, 28/11/2026: a gravação de tela em moldura de navegador ficou "sem estilo de marketing e fora da MIV"): usar kit/tools/demo_motion.py + motion.py. Cada cena: título palavra por palavra com a palavra-chave em verde, sem marcador (estilo B) e o recorte real da plataforma em card reto, grande, com anel verde no ponto que importa; cenas de foto com notificações retas (estilo C); abertura com o logo e CTA lima. Recortes nítidos vêm de kit/tools/close.spec.ts (DPR 2–3).
 - Gravação de tela (versão antiga, recusada como peça final): kit/tools/demo.spec.ts + vitrineData.ts (copie para hub-4metrics/e2e/tests e e2e/tests/support, faça o build e rode `npx playwright test demo.spec.ts --project=desktop --workers=1`). Viewport 1920x1080 (o screencast grava em px de CSS; recorte de 1440 px = nítido). Montagem: kit/tools/demo_video.py (moldura, legenda e cenas da marca).
 
 ## Formatos
