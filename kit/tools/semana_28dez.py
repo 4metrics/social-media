@@ -130,10 +130,7 @@ p3 = f'''<section class="s nv" id="p3">{glow(600,-280,760)}
 <span class="pill">Plataforma</span>
 <h1 style="font-size:76px;line-height:82px">A próxima análise começa com <span class="hl">uma pergunta.</span></h1>
 <p class="lead">Na IA Conversacional da 4metrics, você pede uma análise ou pergunta direto sobre as suas métricas.</p>
-<div style="position:relative;align-self:center;margin-top:6px;border-radius:16px;box-shadow:0 0 0 1px rgba(146,197,73,.9),0 0 48px rgba(146,197,73,.35),0 24px 60px rgba(5,19,28,.18)">{browser(f'<img src="file://{A}/03-ia-conversacional-claro.png" style="width:100%;display:block">', 880)}</div>
-<div style="position:relative;display:flex;flex-direction:column;gap:14px;margin-top:4px">
-<span style="font-size:22px;font-weight:600;color:{GTXT};text-transform:uppercase;letter-spacing:.08em">Para abrir 2027</span>
-<div style="display:flex;gap:12px;flex-wrap:wrap">{q("Como fechou dezembro?")}{q("Onde o funil travou?")}{q("Qual canal mais vendeu?")}</div></div>
+<div style="position:relative;align-self:center;margin-top:6px;border-radius:16px;box-shadow:0 0 0 1px rgba(146,197,73,.9),0 0 48px rgba(146,197,73,.35),0 24px 60px rgba(5,19,28,.18)">{browser(f'<img src="file://{A}/03-ia-conversacional-claro.png" style="width:100%;display:block">', 860)}</div>
 <div class="foot">{logo(False)}</div></section>'''
 
 html = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{c1}{c2}{c3}{c4}{c5}{p2}{p3}</body></html>"
@@ -142,7 +139,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     pg = b.new_page(viewport={"width": 1080, "height": 1350})
-    pg.goto(f"file://{D}/semana.html"); pg.evaluate("document.fonts.ready"); pg.evaluate("document.querySelectorAll('h1[style*=font-size],h2[style*=font-size]').forEach(e=>{e.style.fontSize=(parseFloat(e.style.fontSize)*0.9)+'px'; if(e.style.lineHeight&&e.style.lineHeight.endsWith('px')) e.style.lineHeight=(parseFloat(e.style.lineHeight)*0.9)+'px'})"); pg.wait_for_timeout(900)
+    pg.goto(f"file://{D}/semana.html"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(900)
     # overflow check
     bad = pg.evaluate("""()=>[...document.querySelectorAll('section')].map(s=>{const r=s.getBoundingClientRect();
       const over=[...s.querySelectorAll('*')].filter(e=>{const q=e.getBoundingClientRect();return q.width&&(q.right>r.right+1||q.bottom>r.bottom+1||q.left<r.left-1)&&!e.classList.contains('g')}).length;

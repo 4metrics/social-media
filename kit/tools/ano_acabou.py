@@ -69,7 +69,7 @@ def cal():
 <span style="display:inline-flex;align-items:center;gap:10px;font-size:22px;color:#D92D20;font-weight:600"><i style="width:12px;height:12px;border-radius:9px;background:#D92D20"></i>esperando o fechamento</span></div>
 <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">{head}{cells}</div></div>'''
 
-c1 = cslide(1, f'''<h1 style="font-size:84px;line-height:92px">Um novo ano começa. Quanto tempo a sua empresa leva <span class="hl">para fechar o ano anterior?</span></h1>
+c1 = cslide(1, f'''<h1 style="font-size:84px;line-height:92px">Quanto tempo para <span class="hl">fechar 2026?</span></h1>
 <div class="mid">{cal()}</div>''', glow(560, -260, 760))
 
 def file(n, c): return f'<div class="card" style="height:92px;padding:0 28px;display:flex;align-items:center;gap:18px;font-size:28px;font-weight:600"><i style="width:16px;height:16px;border-radius:4px;background:{c}"></i>{n}</div>'
@@ -114,7 +114,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     pg = b.new_page(viewport={"width": 1080, "height": 1350})
-    pg.goto(f"file://{D}/ano.html"); pg.evaluate("document.fonts.ready"); pg.evaluate("document.querySelectorAll('h1[style*=font-size],h2[style*=font-size]').forEach(e=>{e.style.fontSize=(parseFloat(e.style.fontSize)*0.9)+'px'; if(e.style.lineHeight&&e.style.lineHeight.endsWith('px')) e.style.lineHeight=(parseFloat(e.style.lineHeight)*0.9)+'px'})"); pg.wait_for_timeout(900)
+    pg.goto(f"file://{D}/ano.html"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(900)
     for i in range(1, N+1):
         pg.locator(f"#c{i}").screenshot(path=f"{D}/2027-01-04-ano-acabou-v1-{i:02d}.png")
     b.close()

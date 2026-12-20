@@ -79,12 +79,11 @@ frame(G+"-02", "fe", "dark", f'''{badge("Oportunidade")}
 <p class="body muted">Sul e Sudeste puxam o mês, acima da média de 47 por região. Dá para ver o que funcionou e repetir.</p>
 <div class="mid">{chart}</div>''', None)
 frame(G+"-03", "fe", "dark", f'''{badge("Gargalo")}
-{title("A margem do Nordeste está em atenção há 4 dias.", "há 4 dias", "h1", "dark")}
+{title("Margem do Nordeste em atenção há 4 dias.", "há 4 dias", "h1", "dark")}
 <div class="mid"><div class="card" style="display:grid;gap:4px;padding:20px 22px">
 <div style="display:flex;gap:8px;align-items:center">{state("warn","Atenção")}<span class="small muted">Margem bruta · Região</span></div>
 <span class="h2" style="margin-top:10px">Margem do Nordeste em 18,9%, a menor das regiões</span>
-<div class="kv" style="margin-top:8px"><b>O que aconteceu</b><span>A região faturou R$ 550 mil com margem 4,5 pontos abaixo da média de 23,4%.</span></div>
-<div class="kv"><b>Por quê</b><span>Os pedidos do Portal B2B no Nordeste saíram com desconto acima da tabela.</span></div>
+<div class="kv" style="margin-top:8px"><b>Por quê</b><span>Os pedidos do Portal B2B no Nordeste saíram com desconto acima da tabela.</span></div>
 <div class="card insight" style="display:grid;gap:2px;padding:12px 14px;margin-top:6px"><b class="small strong" style="font-weight:600">Próximo passo</b><span class="small">No ERP, limite a 8% o desconto do Portal B2B no Nordeste e confira a margem em 7 dias.</span></div>
 </div></div>''', None)
 stp = [("Lê os números oficiais todo dia", "Receita, margem, funil e CAC, com a regra de cada métrica."),

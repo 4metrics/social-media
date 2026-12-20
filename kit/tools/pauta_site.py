@@ -151,7 +151,7 @@ frame(S+"-04","st","lima",f'<div class="mid" style="gap:40px"><h1>No mesmo dia, 
 
 # ======================= T3 · camada semântica · 08/01 · estático névoa
 frame("2027-01-08-camada-semantica-v2","fe","nevoa",f'''<h1 style="font-size:92px;line-height:98px">A IA consulta a métrica pronta. <span class="hl">Nunca a tabela crua.</span></h1>
-<div class="mid" style="gap:0">{phcard("7213549",300)}<div style="margin:-80px 30px 0;position:relative">{metric_card("fe")}</div></div><p class="lead mut" style="font-size:28px;line-height:38px">Camada semântica: as métricas oficiais com nome, fórmula e versão.</p>''',"Camada semântica")
+<div class="mid" style="gap:0">{phcard("7213549",160)}<div style="margin:-80px 30px 0;position:relative">{metric_card("fe")}</div></div><p class="lead mut" style="font-size:28px;line-height:38px">Camada semântica: as métricas oficiais com nome, fórmula e versão.</p>''',"Camada semântica")
 S = "2027-01-08-st-camada-semantica-v2"
 frame(S+"-01","st","ph:6801648",f'<div class="mid"><h1 style="font-size:128px;line-height:132px">Por que a IA <span class="hl">erra o número?</span></h1></div>',"Camada semântica")
 frame(S+"-02","st","sweep",f'''<h1>Ela não conhece <span class="hl">as regras do seu negócio.</span></h1><p class="lead mut">Para acertar, a IA precisa de três coisas:</p><div class="mid">{rows("st",["Contexto do negócio: metas, regras e o que cada área chama de venda","Contexto dos dados: de onde vem cada número","Camada semântica: as métricas oficiais"])}</div>''')

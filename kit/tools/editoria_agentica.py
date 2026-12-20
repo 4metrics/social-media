@@ -20,8 +20,6 @@ D.CSS += """
 .big{font-family:'Plus Jakarta Sans';font-weight:600;letter-spacing:-0.05em;line-height:.9}
 .yr{font-family:'Plus Jakarta Sans';font-weight:600;font-size:170px;line-height:150px;letter-spacing:-0.06em;color:#92C549}
 .num{font-family:'Plus Jakarta Sans';font-weight:600;font-size:14px;color:var(--strong)}
-.fe .h1{font-size:44px;line-height:47px}
-.fe .display{font-size:60px;line-height:62px}
 .rs{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px 3px 10px;font-size:13px;line-height:20px;font-weight:500;background:#fff;white-space:nowrap}
 .rs svg{width:14px;height:14px}
 .rs-ok{border:1px solid #BFDF96;color:#406500}

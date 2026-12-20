@@ -62,8 +62,8 @@ alert = ui('<div style="display:flex;gap:8px;align-items:center;font-size:13px;c
            '<p style="font-size:14px;line-height:20px;color:#4F5B63;margin-top:4px">Com o porquê e o próximo passo.</p>')
 page("2027-01-10-dez-dias", "fe", light(glow=True) +
      '<p class="j" style="position:absolute;left:36px;top:34px;font-size:112px;line-height:108px;font-weight:800;letter-spacing:-0.05em">10 dias<span style="color:#92C549">.</span></p>' +
-     ttl(f"Você já sabe onde a sua receita {k('travou em 2027?')}", 34, top=160) + at(36, 300, alert, right=36) +
-     txt("Com a 4metrics, o aviso chega no dia em que começa. Não no fechamento do mês.", top=470, size=18) + logo())
+     ttl(f"Você já sabe onde a sua receita {k('travou?')}", 34, top=160) + at(36, 280, alert, right=36) +
+     txt("Com a 4metrics, o aviso chega no dia em que começa. Não no fechamento do mês.", top=440, size=18) + logo())
 
 html = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{''.join(P)}</body></html>"
 open(f"{OUT}/all.html", "w").write(html)

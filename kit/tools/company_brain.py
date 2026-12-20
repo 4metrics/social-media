@@ -29,7 +29,7 @@ def head(t, kw, th, sub="", cls="h1"):
 def flutua(name, th, badge, t, kw, sub, card, w=330):
     """Jumpad: título em cima, foto com o card flutuante da plataforma embaixo."""
     frame(name, "fe", th, f'''{top(badge, th)}{head(t, kw, th, sub)}
-<div style="position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center">{pic(card, w)}</div>''', foot=False)
+<div style="flex:1;min-height:0;margin:8px -32px -82px;display:flex;justify-content:center;align-items:flex-end">{pic(card, w, "width:auto;max-width:%dpx;max-height:100%%" % w)}</div>''', foot=False)
 
 def isolado(name, th, badge, t, kw, sub, card, w=440, after=""):
     """Nekt: card isolado no centro, título curto."""
@@ -52,14 +52,14 @@ flutua("cb-06-pergunte", "dark", "Pergunte", "Pergunte. Receba o porquê.", "o p
        "A resposta vem com a métrica oficial, a causa e o próximo passo.", "ask-2", 340)
 
 # ---------- carrossel: Revenue Intelligence em 4 partes
-frame("cb-c1", "fe", "dark", f'''{top("Carrossel", "dark")}
+frame("cb-c1", "fe", "dark", f'''{top("Revenue Intelligence", "dark")}
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
 {title("O que é Revenue Intelligence?", "Revenue Intelligence?", "display", "dark")}
 <p class="sub" style="font-size:17px;line-height:26px">É o cérebro da receita da sua empresa, em 4 partes.</p>
 <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">''' + "".join(
     f'<div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:12px"><span class="num">0{i+1}</span><span class="small" style="font-weight:500">{x}</span></div>'
     for i, x in enumerate(["Métricas oficiais", "Contexto do negócio", "IA especializada em gargalos e oportunidades", "Próximo passo para o time e para os agentes de IA"])) +
-'''</div></div><span class="label" style="position:absolute;right:32px;bottom:34px">Arraste para o lado →</span>''', foot=False)
+'''</div></div>''', foot=False)
 
 def parte(name, n, t, kw, sub, inner):
     frame(name, "fe", "light", f'''{top(f"Parte {n} de 4", "light")}{head(t, kw, "light", sub)}
