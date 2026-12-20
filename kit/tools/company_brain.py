@@ -48,8 +48,8 @@ isolado("cb-04-numero-oficial", "dark", "Métricas oficiais", "Uma regra. Um nú
         after=ais())
 flutua("cb-05-sua-ia", "light", "Na sua IA", "Sua IA, com o número oficial.", "com o número oficial.",
        "O ChatGPT consulta a 4metrics via MCP, com o acesso de cada pessoa.", "ia-0", 340)
-flutua("cb-06-pergunte", "dark", "Pergunte", "Pergunte. Receba o porquê.", "o porquê.",
-       "A resposta vem com a métrica oficial, a causa e o próximo passo.", "ask-2", 340)
+flutua("cb-06-pergunte", "dark", "Pergunte", "Pergunte. Receba o próximo passo pronto para executar.", "o próximo passo pronto para executar.",
+       "Com a métrica oficial e o porquê, para os seus agentes de IA executarem ou o seu time agir.", "ask-2", 340)
 
 # ---------- carrossel: Revenue Intelligence em 4 partes
 frame("cb-c1", "fe", "dark", f'''{top("Revenue Intelligence", "dark")}
