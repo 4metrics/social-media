@@ -53,7 +53,7 @@ jan = '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;pad
     f'">{d}</div>' for d in range(1, 32)) + '</div>' + \
     '<div style="display:flex;gap:12px;padding:0 26px 28px;flex-wrap:wrap"><span class="tag tg-bad">Conferindo planilha</span><span class="tag tg-ok">Com a 4metrics: 1º dia útil</span></div>'
 P.append(("2026-12-23-fechar-dezembro", frame(L, badges(L, "Pergunta da semana"), 'Quantos dias para<br><span class=g>fechar dezembro?</span>',
-    win("Janeiro 2027", jan, 500, 840, 600, z=1.0), '<p class=sub style="max-width:820px">Enquanto o time confere planilha, o funil de janeiro roda sem leitura.</p>', photo="5843343", pos="60% 30%")))
+    win("Janeiro 2027", jan, 500, 840, 600, z=1.0), '<p class=sub style="max-width:820px">Enquanto o time confere planilha, o funil de janeiro roda sem leitura.</p>', photo="5843343", pos="50% 25%", ptop=600)))
 
 # ---------- 24/12 · escuro · Papai Noel
 carta = ('<div style="padding:44px 46px 40px;font:400 28px/42px Inter;color:#26333B"><div style="font:600 30px Plus Jakarta Sans;color:#05131C;margin-bottom:18px">Querido Papai Noel,</div>'
