@@ -99,9 +99,19 @@ def logo(dark):
     ink = "#fff" if dark else NAVY
     return f'<span style="display:inline-flex;align-items:center;gap:12px">{SYM(38,dots=ink,accent=LIME)}{WORD(30,ink,LIME)}</span>'
 
-def frame(dark, top, title, piece="", extra="", story=False, foot=True, mid=False):
+def frame(dark, top, title, piece="", extra="", story=False, foot=True, mid=False, photo=None, pos="center"):
     cls = f's {"dk" if dark else "lt"}{" st" if story else ""}{" mid" if mid else ""}'
+    bg = ""
+    if photo:
+        c = "5,19,28" if dark else "255,255,255"
+        bg = (f'<div style="position:absolute;inset:0;background:url(file:///home/claude/out/stock/v5/{photo}.jpg) {pos}/cover"></div>'
+              f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba({c},.97) 0%,rgba({c},.92) 30%,rgba({c},0) 52%,rgba({c},0) 78%,rgba(5,19,28,.6) 100%)"></div>')
+        top = f'<div style="position:relative">{top}</div>'
+        title_wrap = True
     f = f'<div class=foot style="{"bottom:120px" if story else ""}">{logo(dark)}</div>' if foot else ""
+    if photo:
+        f = f'<div class=foot style="{"bottom:120px" if story else ""}">{logo(True)}</div>' if foot else ""
+        return f'<div class="{cls}">{bg}{top}<h1 style="position:relative">{title}</h1><div style="position:relative">{extra}</div>{piece}{f}</div>'
     return f'<div class="{cls}">{top}<h1>{title}</h1>{extra}{piece}{f}</div>'
 
 def pc(html, l, t, w, h=None, cls="ui", z=1.0):
